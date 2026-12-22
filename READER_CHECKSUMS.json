@@ -11,6 +11,14 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "CITATION.cff",
+      "source_sha256": "b17e36098441f697c6b191d493d2469440cad514ceaa035d7c019b0ddec4c0cb",
+      "source_lines": 10,
+      "reader_sha256": "457ececb34aeb42888d3e58014d1715443d9502bdfc7175d2c5e0ed22f2f8589",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "ColadangeloCHSHNoCross/fidelity-packet-record.json",
       "source_sha256": "192f0aadfde8a2a96c5d0fcb4cd3ed5bbcc58bd94c3be28b9906fe6455975b6d",
       "source_lines": 305,
