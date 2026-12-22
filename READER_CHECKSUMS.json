@@ -282,16 +282,16 @@
       "path": "ColadangeloCHSHNoCross/fidelity.json",
       "source_sha256": "5eb9b1294802e3c625dfc851b6ee3632014ecdeb65a44fc90923f8a3ef1ec0cf",
       "source_lines": 748,
-      "reader_sha256": "0221b78da09ae3c2477a6dc6490324661a081f24af694e6fc72e4dba12b90f95",
-      "reader_lines": 725,
+      "reader_sha256": "ce3781d4f9e3a9b7acca728b4cfeb7db73cf3b9b1174b9633ac54729733b60e9",
+      "reader_lines": 724,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "ColadangeloCHSHNoCross/receipt.json",
-      "source_sha256": "76333b30f0d06658634b2951a54c78aa39b5fa2fa2cc253cca80e39796e3c66d",
-      "source_lines": 5193,
-      "reader_sha256": "89403b36df01df0a096118e390b0600ea95799ec51d2b4d078a8b93382ac2cd1",
-      "reader_lines": 4784,
+      "source_sha256": "9a519b06b591c7e5d11fad1e4d815009913ce271b01fc36b1bddedfc8530f2f6",
+      "source_lines": 5205,
+      "reader_sha256": "80753c3ed5206f66d77d9ed090a63f3637d384d9d871ba464017c3586272c435",
+      "reader_lines": 4785,
       "summary": "standalone reader metadata export"
     },
     {

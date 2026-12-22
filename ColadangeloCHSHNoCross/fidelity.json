@@ -3,7 +3,6 @@
   "target": "ColadangeloCHSHNoCross",
   "discipline": "physics",
   "sources_sha256": "e2207c6dd64c1f74db16c311ee34369d613e9125c2578a19d95f5b218ce0e096",
-  "spec_sha256": "8a6eae1c333a2507c6dd2157747d100427c5215d3b65dbf36e72f5608e086f22",
   "scope": {
     "axiom_reports": 359,
     "specification_definitions": 45,

@@ -1,8 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "ColadangeloCHSHNoCross/Verify.lean",
-  "declarations_verified": 359,
-  "axioms_stdout_sha256": "2d4c1d92ef8341da86b66ede8c1e990f886d3c14ec447a0c222841cb66ad5986",
+  "print_axioms_statements": 359,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -651,6 +650,1665 @@
     },
     "errors": []
   },
+  "target": "ColadangeloCHSHNoCross",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "ColadangeloCHSHNoCross/Sanity.lean",
+  "source_files": 24,
+  "sources_sha256": "e2207c6dd64c1f74db16c311ee34369d613e9125c2578a19d95f5b218ce0e096",
+  "per_file_sha256": {
+    "ColadangeloCHSHNoCross.lean": "7f8864ee753a497f268cfa66fce0d82eb5d38ebeabfd662054bebc765af982c3",
+    "ColadangeloCHSHNoCross/Defs.lean": "a5d23357057a1b38aa0d14c42c9907f14077b7a4844e8c14411ec7c997de3bf4",
+    "ColadangeloCHSHNoCross/FiniteModels.lean": "ed1ef51374c3df61f7eae44403b77db1d61e22821dfb6860a3b802d84cd66d55",
+    "ColadangeloCHSHNoCross/HilbertTensor.lean": "b5840052e95e4719de1afd0e30ecd684cf7caab85291a471a686d4a9d2c45c82",
+    "ColadangeloCHSHNoCross/OperatorSqrt.lean": "e9d41f78e3fdc9071b443acbb3bb3c13a6a6f20e42e20680fee9c0b06843426b",
+    "ColadangeloCHSHNoCross/Part1.lean": "f24b129e2f6de7cbfcebaacaa79feeb8cc3cc9b9d4ea284615520d30799acaa1",
+    "ColadangeloCHSHNoCross/Part1Augment.lean": "5938787cf06b4fea30a4a862c6b9a01d0831f797070bb604e5ab867ebd686abc",
+    "ColadangeloCHSHNoCross/Part2.lean": "a3cc299f162def7ea9124bceb663620e6fd0ce454fd6c004ff57b3df8399ae21",
+    "ColadangeloCHSHNoCross/Part3.lean": "a5d1b335dae6390169c99a1c1e2369db6c17ccbc4620caae963805fcfca2db70",
+    "ColadangeloCHSHNoCross/Part4.lean": "1dcfd5d575cd04f86501af2e22b3881deb9c50de30e9053e610e057fd16a105d",
+    "ColadangeloCHSHNoCross/Part5Attainment.lean": "bd14d33fbfadc661fb46e3fbe150a902d7975e8000ab36ee90567b83cc3f71cf",
+    "ColadangeloCHSHNoCross/Part5Completion.lean": "f6a1e67720d7ffdbb8e46645c2d9b901e5f63aa217ef8ce893c3bfaf6b35785c",
+    "ColadangeloCHSHNoCross/Part5Edge.lean": "44481dacaefa92b16608f095adce4213ac39e610b75a2240a4446a480dbe40fb",
+    "ColadangeloCHSHNoCross/Part5Equations.lean": "13b000080fdc52db3a2eb428e3f06b3448cf7667816e2a6dbf8b51014bddac7c",
+    "ColadangeloCHSHNoCross/Part5Identity.lean": "9c5c4d7a517aed1e2475b154e2a3db756e5f9304891a633ed5d384f0e7c394e3",
+    "ColadangeloCHSHNoCross/Part5Quantum.lean": "ef48ba4d27bef0490aed7b43b3b045a95563e9ec797da2529ae0cc2d5e467c99",
+    "ColadangeloCHSHNoCross/Part5Residual.lean": "ff470fd8d568adbc64fc3a96ce6d3cb10e18c6706fcd9e70fbd64b6cfdca2e31",
+    "ColadangeloCHSHNoCross/Part5SOS.lean": "90e36a02f604bb732fe092ac4a5d78c3a4cfafd0573301a6af2b85e6bf97d744",
+    "ColadangeloCHSHNoCross/Part5Simplex.lean": "7612642060c1f9791fb5300a39184302e45703a2bd15c6f98426c3824f52a246",
+    "ColadangeloCHSHNoCross/Part5Swap.lean": "07d6c43a43cd365cb2ec02083c95db16126d62d6b6e8dfd8cf1db213f73e6691",
+    "ColadangeloCHSHNoCross/Parts2To4.lean": "f2e1da63579f34cc5147ebc2d406788ee3f32a5918b04f7d16a4979279eb6669",
+    "ColadangeloCHSHNoCross/Sanity.lean": "db9a1fbe46c3e2611650bcb525b684c24d973468dd52a863b38bcd84127c88a4",
+    "ColadangeloCHSHNoCross/Spectral.lean": "e0a31f39348887a3e27c5c3ee228334ea3e49a78f350282f05b5c8c22ac318db",
+    "ColadangeloCHSHNoCross/Verify.lean": "6ba33ba95871d9069785861cd3a7f71466b7909bdb51b69839759dd6abf1a2c3"
+  },
+  "inputs_sha256": {
+    "ColadangeloCHSHNoCross/Verify.lean": "6ba33ba95871d9069785861cd3a7f71466b7909bdb51b69839759dd6abf1a2c3",
+    "ColadangeloCHSHNoCross.lean": "7f8864ee753a497f268cfa66fce0d82eb5d38ebeabfd662054bebc765af982c3",
+    "ColadangeloCHSHNoCross/Defs.lean": "a5d23357057a1b38aa0d14c42c9907f14077b7a4844e8c14411ec7c997de3bf4",
+    "ColadangeloCHSHNoCross/FiniteModels.lean": "ed1ef51374c3df61f7eae44403b77db1d61e22821dfb6860a3b802d84cd66d55",
+    "ColadangeloCHSHNoCross/HilbertTensor.lean": "b5840052e95e4719de1afd0e30ecd684cf7caab85291a471a686d4a9d2c45c82",
+    "ColadangeloCHSHNoCross/OperatorSqrt.lean": "e9d41f78e3fdc9071b443acbb3bb3c13a6a6f20e42e20680fee9c0b06843426b",
+    "ColadangeloCHSHNoCross/Part1.lean": "f24b129e2f6de7cbfcebaacaa79feeb8cc3cc9b9d4ea284615520d30799acaa1",
+    "ColadangeloCHSHNoCross/Part1Augment.lean": "5938787cf06b4fea30a4a862c6b9a01d0831f797070bb604e5ab867ebd686abc",
+    "ColadangeloCHSHNoCross/Part2.lean": "a3cc299f162def7ea9124bceb663620e6fd0ce454fd6c004ff57b3df8399ae21",
+    "ColadangeloCHSHNoCross/Part3.lean": "a5d1b335dae6390169c99a1c1e2369db6c17ccbc4620caae963805fcfca2db70",
+    "ColadangeloCHSHNoCross/Part4.lean": "1dcfd5d575cd04f86501af2e22b3881deb9c50de30e9053e610e057fd16a105d",
+    "ColadangeloCHSHNoCross/Part5Attainment.lean": "bd14d33fbfadc661fb46e3fbe150a902d7975e8000ab36ee90567b83cc3f71cf",
+    "ColadangeloCHSHNoCross/Part5Completion.lean": "f6a1e67720d7ffdbb8e46645c2d9b901e5f63aa217ef8ce893c3bfaf6b35785c",
+    "ColadangeloCHSHNoCross/Part5Edge.lean": "44481dacaefa92b16608f095adce4213ac39e610b75a2240a4446a480dbe40fb",
+    "ColadangeloCHSHNoCross/Part5Equations.lean": "13b000080fdc52db3a2eb428e3f06b3448cf7667816e2a6dbf8b51014bddac7c",
+    "ColadangeloCHSHNoCross/Part5Identity.lean": "9c5c4d7a517aed1e2475b154e2a3db756e5f9304891a633ed5d384f0e7c394e3",
+    "ColadangeloCHSHNoCross/Part5Quantum.lean": "ef48ba4d27bef0490aed7b43b3b045a95563e9ec797da2529ae0cc2d5e467c99",
+    "ColadangeloCHSHNoCross/Part5Residual.lean": "ff470fd8d568adbc64fc3a96ce6d3cb10e18c6706fcd9e70fbd64b6cfdca2e31",
+    "ColadangeloCHSHNoCross/Part5SOS.lean": "90e36a02f604bb732fe092ac4a5d78c3a4cfafd0573301a6af2b85e6bf97d744",
+    "ColadangeloCHSHNoCross/Part5Simplex.lean": "7612642060c1f9791fb5300a39184302e45703a2bd15c6f98426c3824f52a246",
+    "ColadangeloCHSHNoCross/Part5Swap.lean": "07d6c43a43cd365cb2ec02083c95db16126d62d6b6e8dfd8cf1db213f73e6691",
+    "ColadangeloCHSHNoCross/Parts2To4.lean": "f2e1da63579f34cc5147ebc2d406788ee3f32a5918b04f7d16a4979279eb6669",
+    "ColadangeloCHSHNoCross/Spectral.lean": "e0a31f39348887a3e27c5c3ee228334ea3e49a78f350282f05b5c8c22ac318db",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "efa5a5f2f5ff08f5966424d758bcc8a4cfdf5e4c5013bd65880926810f9b1558"
+  },
+  "per_file_code_signatures": {
+    "ColadangeloCHSHNoCross.lean": {
+      "code_sha256": "7a61b391a863ce1f1a0f300f3e2613436e42c6c32f3315a521bf678b950da6bf",
+      "code_lines": 11,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Defs.lean": {
+      "code_sha256": "0d2e7eb8350115da562b6d29a644e208263a96bd495cf3c65d6d2fcac22c019b",
+      "code_lines": 197,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "mod_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "mod_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/FiniteModels.lean": {
+      "code_sha256": "053f0ac803437d26f5895df2072dde00577ba102dac7138ad3628714720e7d66",
+      "code_lines": 1239,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "mod_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          359,
+          false,
+          "decl_doc"
+        ],
+        [
+          425,
+          false,
+          "decl_doc"
+        ],
+        [
+          488,
+          false,
+          "mod_doc"
+        ],
+        [
+          492,
+          false,
+          "decl_doc"
+        ],
+        [
+          497,
+          false,
+          "decl_doc"
+        ],
+        [
+          505,
+          false,
+          "decl_doc"
+        ],
+        [
+          512,
+          false,
+          "decl_doc"
+        ],
+        [
+          591,
+          false,
+          "decl_doc"
+        ],
+        [
+          813,
+          false,
+          "decl_doc"
+        ],
+        [
+          832,
+          false,
+          "decl_doc"
+        ],
+        [
+          1175,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/HilbertTensor.lean": {
+      "code_sha256": "a3cb5c4b687719247f1d61dcc688439ce6d5b26d2a0c8ea8462731d803170cc9",
+      "code_lines": 963,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          338,
+          false,
+          "decl_doc"
+        ],
+        [
+          425,
+          false,
+          "decl_doc"
+        ],
+        [
+          490,
+          false,
+          "decl_doc"
+        ],
+        [
+          540,
+          false,
+          "mod_doc"
+        ],
+        [
+          540,
+          false,
+          "decl_doc"
+        ],
+        [
+          700,
+          false,
+          "decl_doc"
+        ],
+        [
+          744,
+          false,
+          "mod_doc"
+        ],
+        [
+          840,
+          false,
+          "mod_doc"
+        ],
+        [
+          840,
+          false,
+          "decl_doc"
+        ],
+        [
+          870,
+          false,
+          "decl_doc"
+        ],
+        [
+          911,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/OperatorSqrt.lean": {
+      "code_sha256": "ccaf46c909adb9c28dd5811e3ae66e84ab0a096893bd7a0052142bfd7fb88e58",
+      "code_lines": 857,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          154,
+          false,
+          "mod_doc"
+        ],
+        [
+          246,
+          false,
+          "mod_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          292,
+          false,
+          "decl_doc"
+        ],
+        [
+          349,
+          false,
+          "decl_doc"
+        ],
+        [
+          402,
+          false,
+          "decl_doc"
+        ],
+        [
+          526,
+          false,
+          "mod_doc"
+        ],
+        [
+          526,
+          false,
+          "decl_doc"
+        ],
+        [
+          549,
+          false,
+          "decl_doc"
+        ],
+        [
+          556,
+          false,
+          "decl_doc"
+        ],
+        [
+          559,
+          false,
+          "decl_doc"
+        ],
+        [
+          726,
+          false,
+          "decl_doc"
+        ],
+        [
+          767,
+          false,
+          "decl_doc"
+        ],
+        [
+          818,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Part1.lean": {
+      "code_sha256": "b4783e0d1d506a3aaf04086673ce18503fbe6019f5246265f7bef79aef6791cd",
+      "code_lines": 2513,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          498,
+          false,
+          "mod_doc"
+        ],
+        [
+          503,
+          false,
+          "decl_doc"
+        ],
+        [
+          688,
+          false,
+          "mod_doc"
+        ],
+        [
+          692,
+          false,
+          "decl_doc"
+        ],
+        [
+          709,
+          false,
+          "decl_doc"
+        ],
+        [
+          1625,
+          false,
+          "mod_doc"
+        ],
+        [
+          1630,
+          false,
+          "decl_doc"
+        ],
+        [
+          2161,
+          false,
+          "decl_doc"
+        ],
+        [
+          2447,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Part1Augment.lean": {
+      "code_sha256": "e6fb502b9c91aa68878918045144dc1b60ce5c94ba3ab37409bf4b065923151c",
+      "code_lines": 2075,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          57,
+          false,
+          "mod_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          333,
+          false,
+          "decl_doc"
+        ],
+        [
+          506,
+          false,
+          "mod_doc"
+        ],
+        [
+          510,
+          false,
+          "decl_doc"
+        ],
+        [
+          513,
+          false,
+          "decl_doc"
+        ],
+        [
+          542,
+          false,
+          "decl_doc"
+        ],
+        [
+          552,
+          false,
+          "decl_doc"
+        ],
+        [
+          682,
+          false,
+          "decl_doc"
+        ],
+        [
+          686,
+          false,
+          "decl_doc"
+        ],
+        [
+          799,
+          false,
+          "decl_doc"
+        ],
+        [
+          1215,
+          false,
+          "decl_doc"
+        ],
+        [
+          1283,
+          false,
+          "decl_doc"
+        ],
+        [
+          1313,
+          false,
+          "decl_doc"
+        ],
+        [
+          1341,
+          false,
+          "decl_doc"
+        ],
+        [
+          1429,
+          false,
+          "mod_doc"
+        ],
+        [
+          1429,
+          false,
+          "decl_doc"
+        ],
+        [
+          1431,
+          false,
+          "decl_doc"
+        ],
+        [
+          1455,
+          false,
+          "decl_doc"
+        ],
+        [
+          1904,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Part2.lean": {
+      "code_sha256": "0bb0788743d767d0afdb108e1c5abe305e0e7e6ea59c5c36c0c66773cec419ea",
+      "code_lines": 453,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          133,
+          false,
+          "mod_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Part3.lean": {
+      "code_sha256": "fda3589daaec712110dd96f9a6cbc5827e9ea58adb3b34cd4c553e3f8ad0963c",
+      "code_lines": 1039,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Part4.lean": {
+      "code_sha256": "aaf93959ca956823caa5b4041a079a456b24fdd739d4a56201d6416e7af20e50",
+      "code_lines": 299,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Part5Attainment.lean": {
+      "code_sha256": "b6b3a4d9d60ed3d7fabfa3c387b36010f46d1ffbb6ecc69c30702c0e1f48fa82",
+      "code_lines": 295,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "mod_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Part5Completion.lean": {
+      "code_sha256": "d16c539430d18798947c2bfa9dbc51a2bae8906c6124521c11043c2f66182cfc",
+      "code_lines": 321,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Part5Edge.lean": {
+      "code_sha256": "ebeafb6fb6c7c35dfbe5e5a447b987fc9469f28eb892b501717080b2ff92338e",
+      "code_lines": 349,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Part5Equations.lean": {
+      "code_sha256": "39b02ff880890e519328abc61c0531e7f5e152222a769c31e5d4dab2b3b78992",
+      "code_lines": 605,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Part5Identity.lean": {
+      "code_sha256": "895b9391ac7cec68afab7e3b0971d7b22e2e4415a2046c7724c8c6df8c5c11f4",
+      "code_lines": 201,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Part5Quantum.lean": {
+      "code_sha256": "0ce5c33aaf85b89bf880c0b0af5c3f6e0c987bce11a9d42840afdc76143da459",
+      "code_lines": 1957,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          811,
+          false,
+          "mod_doc"
+        ],
+        [
+          815,
+          false,
+          "decl_doc"
+        ],
+        [
+          830,
+          false,
+          "decl_doc"
+        ],
+        [
+          1844,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Part5Residual.lean": {
+      "code_sha256": "fa033163e718ec2fd747b74fad7add5b88e201519dcb6c35e5abda42c63bcd41",
+      "code_lines": 1086,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          559,
+          false,
+          "decl_doc"
+        ],
+        [
+          601,
+          false,
+          "decl_doc"
+        ],
+        [
+          658,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Part5SOS.lean": {
+      "code_sha256": "073ea310771a682bdeade6416d9f78df20a94a790b321a6cc3eabcef5f1bd6aa",
+      "code_lines": 236,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Part5Simplex.lean": {
+      "code_sha256": "9f4a560be5ed72306d652cc101fff4707487f0ec3daf33ce42ceecf27cc2ac9e",
+      "code_lines": 1355,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "mod_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "mod_doc"
+        ],
+        [
+          337,
+          false,
+          "decl_doc"
+        ],
+        [
+          398,
+          false,
+          "decl_doc"
+        ],
+        [
+          487,
+          false,
+          "decl_doc"
+        ],
+        [
+          564,
+          false,
+          "mod_doc"
+        ],
+        [
+          670,
+          false,
+          "decl_doc"
+        ],
+        [
+          1103,
+          false,
+          "decl_doc"
+        ],
+        [
+          1205,
+          false,
+          "mod_doc"
+        ],
+        [
+          1269,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Part5Swap.lean": {
+      "code_sha256": "9cec8e46f09bca978c79b626847837493e9bbcc4dcc7ea153e3513b8390af594",
+      "code_lines": 97,
+      "doc_slots": [
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Parts2To4.lean": {
+      "code_sha256": "22403a3b4abdcf495b7bcda81aa4bae026fb7a2c6a976b63f059dea152501ead",
+      "code_lines": 4,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Sanity.lean": {
+      "code_sha256": "9cc2c1b2f4d1aeadb56ec31e51bb013a2f39ec2783e43cd5562bc04b99593cf2",
+      "code_lines": 313,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "mod_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "mod_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "mod_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          221,
+          false,
+          "mod_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          237,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "mod_doc"
+        ],
+        [
+          265,
+          false,
+          "decl_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          297,
+          false,
+          "mod_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ],
+        [
+          303,
+          false,
+          "decl_doc"
+        ],
+        [
+          305,
+          false,
+          "decl_doc"
+        ],
+        [
+          307,
+          false,
+          "decl_doc"
+        ],
+        [
+          309,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Spectral.lean": {
+      "code_sha256": "ed31505984de33850ea84ba6a7349dac4244343b481776266932909f42bd3d80",
+      "code_lines": 2506,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          278,
+          false,
+          "decl_doc"
+        ],
+        [
+          332,
+          false,
+          "decl_doc"
+        ],
+        [
+          381,
+          false,
+          "mod_doc"
+        ],
+        [
+          385,
+          false,
+          "decl_doc"
+        ],
+        [
+          415,
+          false,
+          "decl_doc"
+        ],
+        [
+          444,
+          false,
+          "decl_doc"
+        ],
+        [
+          457,
+          false,
+          "decl_doc"
+        ],
+        [
+          514,
+          false,
+          "mod_doc"
+        ],
+        [
+          516,
+          false,
+          "decl_doc"
+        ],
+        [
+          767,
+          false,
+          "decl_doc"
+        ],
+        [
+          780,
+          false,
+          "decl_doc"
+        ],
+        [
+          888,
+          false,
+          "decl_doc"
+        ],
+        [
+          1144,
+          false,
+          "mod_doc"
+        ],
+        [
+          1148,
+          false,
+          "decl_doc"
+        ],
+        [
+          1170,
+          false,
+          "decl_doc"
+        ],
+        [
+          1246,
+          false,
+          "decl_doc"
+        ],
+        [
+          1288,
+          false,
+          "decl_doc"
+        ],
+        [
+          1704,
+          false,
+          "mod_doc"
+        ],
+        [
+          1706,
+          false,
+          "decl_doc"
+        ],
+        [
+          1721,
+          false,
+          "decl_doc"
+        ],
+        [
+          1999,
+          false,
+          "decl_doc"
+        ],
+        [
+          2174,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ColadangeloCHSHNoCross/Verify.lean": {
+      "code_sha256": "3025a9551e4cdfb179bc438ccfbb63e071eaccd4450bae799a5416d5526e1210",
+      "code_lines": 361,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "efa5a5f2f5ff08f5966424d758bcc8a4cfdf5e4c5013bd65880926810f9b1558",
+    "lakefile.toml": "dfbfe74fef25defd3b3e6fb6c67748e5e5fb1f94a3cc2ea607f71679b61cacd4"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "ColadangeloCHSHNoCross.Sanity.sanity_IsPVM_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_layerAliceQ_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_tiltJ_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_printedT_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_IsValidLayerPartition_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_evenTwoLayers_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_IsUnitBipartiteState_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_witness_theorem4",
+      "ColadangeloCHSHNoCross.Sanity.sanity_witness_theorem5",
+      "ColadangeloCHSHNoCross.Sanity.sanity_extractionError_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_IsProbSimplex_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_bornProb_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_scoreF_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_IsConnectedLayerGraph_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_witness_theorem3",
+      "ColadangeloCHSHNoCross.Sanity.sanity_evenTwoLayers_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_IsHilbertSchmidt_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_paperLayers_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_chosenHilbertBasis_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_IsHilbertSchmidt_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_printedT_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_printedU_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_crossPenalty_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_diffBlockProb_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_hsNormSq_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_stratProb_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_singletonDiag_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_pairSign_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_bornProb_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_hsInner_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_extractionError_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_paperLayers_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_tiltJ_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_pairSign_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_stratMargA_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_IsProbSimplex_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_alternatingCoeff_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_hsInner_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_piLpCoordProj_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_pairCHSH_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_singletonDiag_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_LayerPartition_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_scoreG_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_maxEntCoeff_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_paperLayerCount_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_chosenHilbertBasis_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_layerBobQ_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_scoreF_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_stratMargA_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_sameBlock_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_tensorAct_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_printedU_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_LayerPartition_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_tensorAct_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_cycleEdge_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_scoreG_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_alternatingCoeff_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_witness_theorem2",
+      "ColadangeloCHSHNoCross.Sanity.sanity_IsValidLayerPartition_singleton",
+      "ColadangeloCHSHNoCross.Sanity.sanity_witness_theorem1",
+      "ColadangeloCHSHNoCross.Sanity.sanity_QuantumStrategy_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_objW_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_IsPVM_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_layerAdj_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_paperLayerCount_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_QuantumStrategy_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_IsConnectedLayerGraph_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_layerAliceQ_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_pairCHSH_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_maxEntCoeff_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_objW_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_IsUnitBipartiteState_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_IsValidLayerPartition_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_cycleEdge_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_layerAdj_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_diffBlockProb_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_crossPenalty_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_sameBlock_neg",
+      "ColadangeloCHSHNoCross.Sanity.sanity_piLpCoordProj_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_layerBobQ_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_stratProb_pos",
+      "ColadangeloCHSHNoCross.Sanity.sanity_hsNormSq_neg"
+    ],
+    "nonvacuous_witnesses": 5,
+    "positive_tests": 39,
+    "negative_tests": 38,
+    "errors": []
+  },
+  "declarations_verified": 359,
+  "axioms_stdout_sha256": "2d4c1d92ef8341da86b66ede8c1e990f886d3c14ec447a0c222841cb66ad5986",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -3123,1662 +4781,5 @@
         "ColadangeloCHSHNoCross.Sanity.sanity_tiltJ_neg"
       ]
     }
-  },
-  "target": "ColadangeloCHSHNoCross",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "ColadangeloCHSHNoCross/Sanity.lean",
-  "source_files": 24,
-  "sources_sha256": "e2207c6dd64c1f74db16c311ee34369d613e9125c2578a19d95f5b218ce0e096",
-  "per_file_sha256": {
-    "ColadangeloCHSHNoCross.lean": "7f8864ee753a497f268cfa66fce0d82eb5d38ebeabfd662054bebc765af982c3",
-    "ColadangeloCHSHNoCross/Defs.lean": "a5d23357057a1b38aa0d14c42c9907f14077b7a4844e8c14411ec7c997de3bf4",
-    "ColadangeloCHSHNoCross/FiniteModels.lean": "ed1ef51374c3df61f7eae44403b77db1d61e22821dfb6860a3b802d84cd66d55",
-    "ColadangeloCHSHNoCross/HilbertTensor.lean": "b5840052e95e4719de1afd0e30ecd684cf7caab85291a471a686d4a9d2c45c82",
-    "ColadangeloCHSHNoCross/OperatorSqrt.lean": "e9d41f78e3fdc9071b443acbb3bb3c13a6a6f20e42e20680fee9c0b06843426b",
-    "ColadangeloCHSHNoCross/Part1.lean": "f24b129e2f6de7cbfcebaacaa79feeb8cc3cc9b9d4ea284615520d30799acaa1",
-    "ColadangeloCHSHNoCross/Part1Augment.lean": "5938787cf06b4fea30a4a862c6b9a01d0831f797070bb604e5ab867ebd686abc",
-    "ColadangeloCHSHNoCross/Part2.lean": "a3cc299f162def7ea9124bceb663620e6fd0ce454fd6c004ff57b3df8399ae21",
-    "ColadangeloCHSHNoCross/Part3.lean": "a5d1b335dae6390169c99a1c1e2369db6c17ccbc4620caae963805fcfca2db70",
-    "ColadangeloCHSHNoCross/Part4.lean": "1dcfd5d575cd04f86501af2e22b3881deb9c50de30e9053e610e057fd16a105d",
-    "ColadangeloCHSHNoCross/Part5Attainment.lean": "bd14d33fbfadc661fb46e3fbe150a902d7975e8000ab36ee90567b83cc3f71cf",
-    "ColadangeloCHSHNoCross/Part5Completion.lean": "f6a1e67720d7ffdbb8e46645c2d9b901e5f63aa217ef8ce893c3bfaf6b35785c",
-    "ColadangeloCHSHNoCross/Part5Edge.lean": "44481dacaefa92b16608f095adce4213ac39e610b75a2240a4446a480dbe40fb",
-    "ColadangeloCHSHNoCross/Part5Equations.lean": "13b000080fdc52db3a2eb428e3f06b3448cf7667816e2a6dbf8b51014bddac7c",
-    "ColadangeloCHSHNoCross/Part5Identity.lean": "9c5c4d7a517aed1e2475b154e2a3db756e5f9304891a633ed5d384f0e7c394e3",
-    "ColadangeloCHSHNoCross/Part5Quantum.lean": "ef48ba4d27bef0490aed7b43b3b045a95563e9ec797da2529ae0cc2d5e467c99",
-    "ColadangeloCHSHNoCross/Part5Residual.lean": "ff470fd8d568adbc64fc3a96ce6d3cb10e18c6706fcd9e70fbd64b6cfdca2e31",
-    "ColadangeloCHSHNoCross/Part5SOS.lean": "90e36a02f604bb732fe092ac4a5d78c3a4cfafd0573301a6af2b85e6bf97d744",
-    "ColadangeloCHSHNoCross/Part5Simplex.lean": "7612642060c1f9791fb5300a39184302e45703a2bd15c6f98426c3824f52a246",
-    "ColadangeloCHSHNoCross/Part5Swap.lean": "07d6c43a43cd365cb2ec02083c95db16126d62d6b6e8dfd8cf1db213f73e6691",
-    "ColadangeloCHSHNoCross/Parts2To4.lean": "f2e1da63579f34cc5147ebc2d406788ee3f32a5918b04f7d16a4979279eb6669",
-    "ColadangeloCHSHNoCross/Sanity.lean": "db9a1fbe46c3e2611650bcb525b684c24d973468dd52a863b38bcd84127c88a4",
-    "ColadangeloCHSHNoCross/Spectral.lean": "e0a31f39348887a3e27c5c3ee228334ea3e49a78f350282f05b5c8c22ac318db",
-    "ColadangeloCHSHNoCross/Verify.lean": "6ba33ba95871d9069785861cd3a7f71466b7909bdb51b69839759dd6abf1a2c3"
-  },
-  "inputs_sha256": {
-    "ColadangeloCHSHNoCross/Verify.lean": "6ba33ba95871d9069785861cd3a7f71466b7909bdb51b69839759dd6abf1a2c3",
-    "ColadangeloCHSHNoCross.lean": "7f8864ee753a497f268cfa66fce0d82eb5d38ebeabfd662054bebc765af982c3",
-    "ColadangeloCHSHNoCross/Defs.lean": "a5d23357057a1b38aa0d14c42c9907f14077b7a4844e8c14411ec7c997de3bf4",
-    "ColadangeloCHSHNoCross/FiniteModels.lean": "ed1ef51374c3df61f7eae44403b77db1d61e22821dfb6860a3b802d84cd66d55",
-    "ColadangeloCHSHNoCross/HilbertTensor.lean": "b5840052e95e4719de1afd0e30ecd684cf7caab85291a471a686d4a9d2c45c82",
-    "ColadangeloCHSHNoCross/OperatorSqrt.lean": "e9d41f78e3fdc9071b443acbb3bb3c13a6a6f20e42e20680fee9c0b06843426b",
-    "ColadangeloCHSHNoCross/Part1.lean": "f24b129e2f6de7cbfcebaacaa79feeb8cc3cc9b9d4ea284615520d30799acaa1",
-    "ColadangeloCHSHNoCross/Part1Augment.lean": "5938787cf06b4fea30a4a862c6b9a01d0831f797070bb604e5ab867ebd686abc",
-    "ColadangeloCHSHNoCross/Part2.lean": "a3cc299f162def7ea9124bceb663620e6fd0ce454fd6c004ff57b3df8399ae21",
-    "ColadangeloCHSHNoCross/Part3.lean": "a5d1b335dae6390169c99a1c1e2369db6c17ccbc4620caae963805fcfca2db70",
-    "ColadangeloCHSHNoCross/Part4.lean": "1dcfd5d575cd04f86501af2e22b3881deb9c50de30e9053e610e057fd16a105d",
-    "ColadangeloCHSHNoCross/Part5Attainment.lean": "bd14d33fbfadc661fb46e3fbe150a902d7975e8000ab36ee90567b83cc3f71cf",
-    "ColadangeloCHSHNoCross/Part5Completion.lean": "f6a1e67720d7ffdbb8e46645c2d9b901e5f63aa217ef8ce893c3bfaf6b35785c",
-    "ColadangeloCHSHNoCross/Part5Edge.lean": "44481dacaefa92b16608f095adce4213ac39e610b75a2240a4446a480dbe40fb",
-    "ColadangeloCHSHNoCross/Part5Equations.lean": "13b000080fdc52db3a2eb428e3f06b3448cf7667816e2a6dbf8b51014bddac7c",
-    "ColadangeloCHSHNoCross/Part5Identity.lean": "9c5c4d7a517aed1e2475b154e2a3db756e5f9304891a633ed5d384f0e7c394e3",
-    "ColadangeloCHSHNoCross/Part5Quantum.lean": "ef48ba4d27bef0490aed7b43b3b045a95563e9ec797da2529ae0cc2d5e467c99",
-    "ColadangeloCHSHNoCross/Part5Residual.lean": "ff470fd8d568adbc64fc3a96ce6d3cb10e18c6706fcd9e70fbd64b6cfdca2e31",
-    "ColadangeloCHSHNoCross/Part5SOS.lean": "90e36a02f604bb732fe092ac4a5d78c3a4cfafd0573301a6af2b85e6bf97d744",
-    "ColadangeloCHSHNoCross/Part5Simplex.lean": "7612642060c1f9791fb5300a39184302e45703a2bd15c6f98426c3824f52a246",
-    "ColadangeloCHSHNoCross/Part5Swap.lean": "07d6c43a43cd365cb2ec02083c95db16126d62d6b6e8dfd8cf1db213f73e6691",
-    "ColadangeloCHSHNoCross/Parts2To4.lean": "f2e1da63579f34cc5147ebc2d406788ee3f32a5918b04f7d16a4979279eb6669",
-    "ColadangeloCHSHNoCross/Spectral.lean": "e0a31f39348887a3e27c5c3ee228334ea3e49a78f350282f05b5c8c22ac318db",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "efa5a5f2f5ff08f5966424d758bcc8a4cfdf5e4c5013bd65880926810f9b1558"
-  },
-  "per_file_code_signatures": {
-    "ColadangeloCHSHNoCross.lean": {
-      "code_sha256": "7a61b391a863ce1f1a0f300f3e2613436e42c6c32f3315a521bf678b950da6bf",
-      "code_lines": 11,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Defs.lean": {
-      "code_sha256": "0d2e7eb8350115da562b6d29a644e208263a96bd495cf3c65d6d2fcac22c019b",
-      "code_lines": 197,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          57,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          72,
-          false,
-          "mod_doc"
-        ],
-        [
-          72,
-          false,
-          "decl_doc"
-        ],
-        [
-          78,
-          false,
-          "decl_doc"
-        ],
-        [
-          87,
-          false,
-          "decl_doc"
-        ],
-        [
-          93,
-          false,
-          "decl_doc"
-        ],
-        [
-          98,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          104,
-          false,
-          "decl_doc"
-        ],
-        [
-          106,
-          false,
-          "decl_doc"
-        ],
-        [
-          108,
-          false,
-          "decl_doc"
-        ],
-        [
-          110,
-          false,
-          "decl_doc"
-        ],
-        [
-          114,
-          false,
-          "decl_doc"
-        ],
-        [
-          116,
-          false,
-          "decl_doc"
-        ],
-        [
-          124,
-          false,
-          "decl_doc"
-        ],
-        [
-          130,
-          false,
-          "decl_doc"
-        ],
-        [
-          137,
-          false,
-          "decl_doc"
-        ],
-        [
-          140,
-          false,
-          "decl_doc"
-        ],
-        [
-          147,
-          false,
-          "mod_doc"
-        ],
-        [
-          147,
-          false,
-          "decl_doc"
-        ],
-        [
-          149,
-          false,
-          "decl_doc"
-        ],
-        [
-          156,
-          false,
-          "decl_doc"
-        ],
-        [
-          158,
-          false,
-          "decl_doc"
-        ],
-        [
-          165,
-          false,
-          "decl_doc"
-        ],
-        [
-          170,
-          false,
-          "decl_doc"
-        ],
-        [
-          172,
-          false,
-          "decl_doc"
-        ],
-        [
-          181,
-          false,
-          "decl_doc"
-        ],
-        [
-          186,
-          false,
-          "decl_doc"
-        ],
-        [
-          188,
-          false,
-          "decl_doc"
-        ],
-        [
-          191,
-          false,
-          "decl_doc"
-        ],
-        [
-          194,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/FiniteModels.lean": {
-      "code_sha256": "053f0ac803437d26f5895df2072dde00577ba102dac7138ad3628714720e7d66",
-      "code_lines": 1239,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          143,
-          false,
-          "mod_doc"
-        ],
-        [
-          143,
-          false,
-          "decl_doc"
-        ],
-        [
-          223,
-          false,
-          "decl_doc"
-        ],
-        [
-          359,
-          false,
-          "decl_doc"
-        ],
-        [
-          425,
-          false,
-          "decl_doc"
-        ],
-        [
-          488,
-          false,
-          "mod_doc"
-        ],
-        [
-          492,
-          false,
-          "decl_doc"
-        ],
-        [
-          497,
-          false,
-          "decl_doc"
-        ],
-        [
-          505,
-          false,
-          "decl_doc"
-        ],
-        [
-          512,
-          false,
-          "decl_doc"
-        ],
-        [
-          591,
-          false,
-          "decl_doc"
-        ],
-        [
-          813,
-          false,
-          "decl_doc"
-        ],
-        [
-          832,
-          false,
-          "decl_doc"
-        ],
-        [
-          1175,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/HilbertTensor.lean": {
-      "code_sha256": "a3cb5c4b687719247f1d61dcc688439ce6d5b26d2a0c8ea8462731d803170cc9",
-      "code_lines": 963,
-      "doc_slots": [
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "mod_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          64,
-          false,
-          "decl_doc"
-        ],
-        [
-          163,
-          false,
-          "decl_doc"
-        ],
-        [
-          180,
-          false,
-          "decl_doc"
-        ],
-        [
-          192,
-          false,
-          "decl_doc"
-        ],
-        [
-          288,
-          false,
-          "decl_doc"
-        ],
-        [
-          338,
-          false,
-          "decl_doc"
-        ],
-        [
-          425,
-          false,
-          "decl_doc"
-        ],
-        [
-          490,
-          false,
-          "decl_doc"
-        ],
-        [
-          540,
-          false,
-          "mod_doc"
-        ],
-        [
-          540,
-          false,
-          "decl_doc"
-        ],
-        [
-          700,
-          false,
-          "decl_doc"
-        ],
-        [
-          744,
-          false,
-          "mod_doc"
-        ],
-        [
-          840,
-          false,
-          "mod_doc"
-        ],
-        [
-          840,
-          false,
-          "decl_doc"
-        ],
-        [
-          870,
-          false,
-          "decl_doc"
-        ],
-        [
-          911,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/OperatorSqrt.lean": {
-      "code_sha256": "ccaf46c909adb9c28dd5811e3ae66e84ab0a096893bd7a0052142bfd7fb88e58",
-      "code_lines": 857,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          154,
-          false,
-          "mod_doc"
-        ],
-        [
-          246,
-          false,
-          "mod_doc"
-        ],
-        [
-          251,
-          false,
-          "decl_doc"
-        ],
-        [
-          292,
-          false,
-          "decl_doc"
-        ],
-        [
-          349,
-          false,
-          "decl_doc"
-        ],
-        [
-          402,
-          false,
-          "decl_doc"
-        ],
-        [
-          526,
-          false,
-          "mod_doc"
-        ],
-        [
-          526,
-          false,
-          "decl_doc"
-        ],
-        [
-          549,
-          false,
-          "decl_doc"
-        ],
-        [
-          556,
-          false,
-          "decl_doc"
-        ],
-        [
-          559,
-          false,
-          "decl_doc"
-        ],
-        [
-          726,
-          false,
-          "decl_doc"
-        ],
-        [
-          767,
-          false,
-          "decl_doc"
-        ],
-        [
-          818,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Part1.lean": {
-      "code_sha256": "b4783e0d1d506a3aaf04086673ce18503fbe6019f5246265f7bef79aef6791cd",
-      "code_lines": 2513,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          276,
-          false,
-          "decl_doc"
-        ],
-        [
-          498,
-          false,
-          "mod_doc"
-        ],
-        [
-          503,
-          false,
-          "decl_doc"
-        ],
-        [
-          688,
-          false,
-          "mod_doc"
-        ],
-        [
-          692,
-          false,
-          "decl_doc"
-        ],
-        [
-          709,
-          false,
-          "decl_doc"
-        ],
-        [
-          1625,
-          false,
-          "mod_doc"
-        ],
-        [
-          1630,
-          false,
-          "decl_doc"
-        ],
-        [
-          2161,
-          false,
-          "decl_doc"
-        ],
-        [
-          2447,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Part1Augment.lean": {
-      "code_sha256": "e6fb502b9c91aa68878918045144dc1b60ce5c94ba3ab37409bf4b065923151c",
-      "code_lines": 2075,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          57,
-          false,
-          "mod_doc"
-        ],
-        [
-          61,
-          false,
-          "decl_doc"
-        ],
-        [
-          105,
-          false,
-          "decl_doc"
-        ],
-        [
-          177,
-          false,
-          "decl_doc"
-        ],
-        [
-          220,
-          false,
-          "decl_doc"
-        ],
-        [
-          333,
-          false,
-          "decl_doc"
-        ],
-        [
-          506,
-          false,
-          "mod_doc"
-        ],
-        [
-          510,
-          false,
-          "decl_doc"
-        ],
-        [
-          513,
-          false,
-          "decl_doc"
-        ],
-        [
-          542,
-          false,
-          "decl_doc"
-        ],
-        [
-          552,
-          false,
-          "decl_doc"
-        ],
-        [
-          682,
-          false,
-          "decl_doc"
-        ],
-        [
-          686,
-          false,
-          "decl_doc"
-        ],
-        [
-          799,
-          false,
-          "decl_doc"
-        ],
-        [
-          1215,
-          false,
-          "decl_doc"
-        ],
-        [
-          1283,
-          false,
-          "decl_doc"
-        ],
-        [
-          1313,
-          false,
-          "decl_doc"
-        ],
-        [
-          1341,
-          false,
-          "decl_doc"
-        ],
-        [
-          1429,
-          false,
-          "mod_doc"
-        ],
-        [
-          1429,
-          false,
-          "decl_doc"
-        ],
-        [
-          1431,
-          false,
-          "decl_doc"
-        ],
-        [
-          1455,
-          false,
-          "decl_doc"
-        ],
-        [
-          1904,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Part2.lean": {
-      "code_sha256": "0bb0788743d767d0afdb108e1c5abe305e0e7e6ea59c5c36c0c66773cec419ea",
-      "code_lines": 453,
-      "doc_slots": [
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          133,
-          false,
-          "mod_doc"
-        ],
-        [
-          197,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Part3.lean": {
-      "code_sha256": "fda3589daaec712110dd96f9a6cbc5827e9ea58adb3b34cd4c553e3f8ad0963c",
-      "code_lines": 1039,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          78,
-          false,
-          "decl_doc"
-        ],
-        [
-          235,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Part4.lean": {
-      "code_sha256": "aaf93959ca956823caa5b4041a079a456b24fdd739d4a56201d6416e7af20e50",
-      "code_lines": 299,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          97,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Part5Attainment.lean": {
-      "code_sha256": "b6b3a4d9d60ed3d7fabfa3c387b36010f46d1ffbb6ecc69c30702c0e1f48fa82",
-      "code_lines": 295,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          159,
-          false,
-          "decl_doc"
-        ],
-        [
-          228,
-          false,
-          "mod_doc"
-        ],
-        [
-          229,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Part5Completion.lean": {
-      "code_sha256": "d16c539430d18798947c2bfa9dbc51a2bae8906c6124521c11043c2f66182cfc",
-      "code_lines": 321,
-      "doc_slots": [
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Part5Edge.lean": {
-      "code_sha256": "ebeafb6fb6c7c35dfbe5e5a447b987fc9469f28eb892b501717080b2ff92338e",
-      "code_lines": 349,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Part5Equations.lean": {
-      "code_sha256": "39b02ff880890e519328abc61c0531e7f5e152222a769c31e5d4dab2b3b78992",
-      "code_lines": 605,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Part5Identity.lean": {
-      "code_sha256": "895b9391ac7cec68afab7e3b0971d7b22e2e4415a2046c7724c8c6df8c5c11f4",
-      "code_lines": 201,
-      "doc_slots": [
-        [
-          12,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Part5Quantum.lean": {
-      "code_sha256": "0ce5c33aaf85b89bf880c0b0af5c3f6e0c987bce11a9d42840afdc76143da459",
-      "code_lines": 1957,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          37,
-          false,
-          "decl_doc"
-        ],
-        [
-          45,
-          false,
-          "decl_doc"
-        ],
-        [
-          811,
-          false,
-          "mod_doc"
-        ],
-        [
-          815,
-          false,
-          "decl_doc"
-        ],
-        [
-          830,
-          false,
-          "decl_doc"
-        ],
-        [
-          1844,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Part5Residual.lean": {
-      "code_sha256": "fa033163e718ec2fd747b74fad7add5b88e201519dcb6c35e5abda42c63bcd41",
-      "code_lines": 1086,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          65,
-          false,
-          "decl_doc"
-        ],
-        [
-          559,
-          false,
-          "decl_doc"
-        ],
-        [
-          601,
-          false,
-          "decl_doc"
-        ],
-        [
-          658,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Part5SOS.lean": {
-      "code_sha256": "073ea310771a682bdeade6416d9f78df20a94a790b321a6cc3eabcef5f1bd6aa",
-      "code_lines": 236,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          197,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Part5Simplex.lean": {
-      "code_sha256": "9f4a560be5ed72306d652cc101fff4707487f0ec3daf33ce42ceecf27cc2ac9e",
-      "code_lines": 1355,
-      "doc_slots": [
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          14,
-          false,
-          "mod_doc"
-        ],
-        [
-          57,
-          false,
-          "decl_doc"
-        ],
-        [
-          73,
-          false,
-          "decl_doc"
-        ],
-        [
-          113,
-          false,
-          "decl_doc"
-        ],
-        [
-          159,
-          false,
-          "decl_doc"
-        ],
-        [
-          181,
-          false,
-          "mod_doc"
-        ],
-        [
-          181,
-          false,
-          "decl_doc"
-        ],
-        [
-          190,
-          false,
-          "decl_doc"
-        ],
-        [
-          207,
-          false,
-          "decl_doc"
-        ],
-        [
-          213,
-          false,
-          "decl_doc"
-        ],
-        [
-          225,
-          false,
-          "decl_doc"
-        ],
-        [
-          252,
-          false,
-          "decl_doc"
-        ],
-        [
-          294,
-          false,
-          "mod_doc"
-        ],
-        [
-          337,
-          false,
-          "decl_doc"
-        ],
-        [
-          398,
-          false,
-          "decl_doc"
-        ],
-        [
-          487,
-          false,
-          "decl_doc"
-        ],
-        [
-          564,
-          false,
-          "mod_doc"
-        ],
-        [
-          670,
-          false,
-          "decl_doc"
-        ],
-        [
-          1103,
-          false,
-          "decl_doc"
-        ],
-        [
-          1205,
-          false,
-          "mod_doc"
-        ],
-        [
-          1269,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Part5Swap.lean": {
-      "code_sha256": "9cec8e46f09bca978c79b626847837493e9bbcc4dcc7ea153e3513b8390af594",
-      "code_lines": 97,
-      "doc_slots": [
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          65,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Parts2To4.lean": {
-      "code_sha256": "22403a3b4abdcf495b7bcda81aa4bae026fb7a2c6a976b63f059dea152501ead",
-      "code_lines": 4,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Sanity.lean": {
-      "code_sha256": "9cc2c1b2f4d1aeadb56ec31e51bb013a2f39ec2783e43cd5562bc04b99593cf2",
-      "code_lines": 313,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "mod_doc"
-        ],
-        [
-          93,
-          false,
-          "decl_doc"
-        ],
-        [
-          118,
-          false,
-          "mod_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ],
-        [
-          145,
-          false,
-          "decl_doc"
-        ],
-        [
-          163,
-          false,
-          "mod_doc"
-        ],
-        [
-          167,
-          false,
-          "decl_doc"
-        ],
-        [
-          170,
-          false,
-          "decl_doc"
-        ],
-        [
-          192,
-          false,
-          "decl_doc"
-        ],
-        [
-          221,
-          false,
-          "mod_doc"
-        ],
-        [
-          228,
-          false,
-          "decl_doc"
-        ],
-        [
-          237,
-          false,
-          "decl_doc"
-        ],
-        [
-          248,
-          false,
-          "decl_doc"
-        ],
-        [
-          255,
-          false,
-          "mod_doc"
-        ],
-        [
-          265,
-          false,
-          "decl_doc"
-        ],
-        [
-          279,
-          false,
-          "decl_doc"
-        ],
-        [
-          291,
-          false,
-          "decl_doc"
-        ],
-        [
-          297,
-          false,
-          "mod_doc"
-        ],
-        [
-          297,
-          false,
-          "decl_doc"
-        ],
-        [
-          303,
-          false,
-          "decl_doc"
-        ],
-        [
-          305,
-          false,
-          "decl_doc"
-        ],
-        [
-          307,
-          false,
-          "decl_doc"
-        ],
-        [
-          309,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Spectral.lean": {
-      "code_sha256": "ed31505984de33850ea84ba6a7349dac4244343b481776266932909f42bd3d80",
-      "code_lines": 2506,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          164,
-          false,
-          "decl_doc"
-        ],
-        [
-          278,
-          false,
-          "decl_doc"
-        ],
-        [
-          332,
-          false,
-          "decl_doc"
-        ],
-        [
-          381,
-          false,
-          "mod_doc"
-        ],
-        [
-          385,
-          false,
-          "decl_doc"
-        ],
-        [
-          415,
-          false,
-          "decl_doc"
-        ],
-        [
-          444,
-          false,
-          "decl_doc"
-        ],
-        [
-          457,
-          false,
-          "decl_doc"
-        ],
-        [
-          514,
-          false,
-          "mod_doc"
-        ],
-        [
-          516,
-          false,
-          "decl_doc"
-        ],
-        [
-          767,
-          false,
-          "decl_doc"
-        ],
-        [
-          780,
-          false,
-          "decl_doc"
-        ],
-        [
-          888,
-          false,
-          "decl_doc"
-        ],
-        [
-          1144,
-          false,
-          "mod_doc"
-        ],
-        [
-          1148,
-          false,
-          "decl_doc"
-        ],
-        [
-          1170,
-          false,
-          "decl_doc"
-        ],
-        [
-          1246,
-          false,
-          "decl_doc"
-        ],
-        [
-          1288,
-          false,
-          "decl_doc"
-        ],
-        [
-          1704,
-          false,
-          "mod_doc"
-        ],
-        [
-          1706,
-          false,
-          "decl_doc"
-        ],
-        [
-          1721,
-          false,
-          "decl_doc"
-        ],
-        [
-          1999,
-          false,
-          "decl_doc"
-        ],
-        [
-          2174,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ColadangeloCHSHNoCross/Verify.lean": {
-      "code_sha256": "3025a9551e4cdfb179bc438ccfbb63e071eaccd4450bae799a5416d5526e1210",
-      "code_lines": 361,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "efa5a5f2f5ff08f5966424d758bcc8a4cfdf5e4c5013bd65880926810f9b1558",
-    "lakefile.toml": "dfbfe74fef25defd3b3e6fb6c67748e5e5fb1f94a3cc2ea607f71679b61cacd4"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "ColadangeloCHSHNoCross.Sanity.sanity_IsPVM_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_layerAliceQ_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_tiltJ_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_printedT_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_IsValidLayerPartition_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_evenTwoLayers_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_IsUnitBipartiteState_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_witness_theorem4",
-      "ColadangeloCHSHNoCross.Sanity.sanity_witness_theorem5",
-      "ColadangeloCHSHNoCross.Sanity.sanity_extractionError_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_IsProbSimplex_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_bornProb_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_scoreF_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_IsConnectedLayerGraph_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_witness_theorem3",
-      "ColadangeloCHSHNoCross.Sanity.sanity_evenTwoLayers_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_IsHilbertSchmidt_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_paperLayers_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_chosenHilbertBasis_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_IsHilbertSchmidt_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_printedT_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_printedU_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_crossPenalty_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_diffBlockProb_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_hsNormSq_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_stratProb_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_singletonDiag_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_pairSign_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_bornProb_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_hsInner_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_extractionError_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_paperLayers_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_tiltJ_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_pairSign_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_stratMargA_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_IsProbSimplex_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_alternatingCoeff_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_hsInner_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_piLpCoordProj_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_pairCHSH_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_singletonDiag_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_LayerPartition_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_scoreG_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_maxEntCoeff_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_paperLayerCount_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_chosenHilbertBasis_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_layerBobQ_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_scoreF_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_stratMargA_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_sameBlock_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_tensorAct_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_printedU_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_LayerPartition_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_tensorAct_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_cycleEdge_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_scoreG_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_alternatingCoeff_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_witness_theorem2",
-      "ColadangeloCHSHNoCross.Sanity.sanity_IsValidLayerPartition_singleton",
-      "ColadangeloCHSHNoCross.Sanity.sanity_witness_theorem1",
-      "ColadangeloCHSHNoCross.Sanity.sanity_QuantumStrategy_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_objW_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_IsPVM_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_layerAdj_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_paperLayerCount_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_QuantumStrategy_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_IsConnectedLayerGraph_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_layerAliceQ_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_pairCHSH_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_maxEntCoeff_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_objW_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_IsUnitBipartiteState_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_IsValidLayerPartition_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_cycleEdge_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_layerAdj_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_diffBlockProb_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_crossPenalty_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_sameBlock_neg",
-      "ColadangeloCHSHNoCross.Sanity.sanity_piLpCoordProj_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_layerBobQ_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_stratProb_pos",
-      "ColadangeloCHSHNoCross.Sanity.sanity_hsNormSq_neg"
-    ],
-    "nonvacuous_witnesses": 5,
-    "positive_tests": 39,
-    "negative_tests": 38,
-    "errors": []
   }
 }
