@@ -4,7 +4,7 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "ef4fe00ef0bb157ef1c9499eeda43a04d7baf21e2aabc16cc09d10ebbaf35b61",
+      "source_sha256": "6f0f8972fbe1c6aa1b16b4a740f8c4972d8286fc6dd3df47f3d7399edc1c4197",
       "source_lines": 60,
       "reader_sha256": "ad1248858960520b13fac41b69687221bdebfd37fd5ffd5f5184d9fe5d5fee95",
       "reader_lines": 70,
@@ -19,10 +19,262 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "Challenge.lean",
+      "source_sha256": "b62963a38e1aa59d2996c81dfcd7d841a6d9ef7875db27cb4be9ae8af3f09499",
+      "source_lines": 540,
+      "reader_sha256": "b62963a38e1aa59d2996c81dfcd7d841a6d9ef7875db27cb4be9ae8af3f09499",
+      "reader_lines": 540,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "8a6eae1c333a2507c6dd2157747d100427c5215d3b65dbf36e72f5608e086f22",
+      "dossier_code_sha256": "3c06e40f6ef2c5935563955a34f3fc3daa8a1c7158bd101079475cbf7d85a3ca",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "mod_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "mod_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "mod_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          273,
+          false,
+          "decl_doc"
+        ],
+        [
+          322,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "ColadangeloCHSHNoCross/fidelity-packet-record.json",
-      "source_sha256": "192f0aadfde8a2a96c5d0fcb4cd3ed5bbcc58bd94c3be28b9906fe6455975b6d",
+      "source_sha256": "ee4138f144feb6d2e4d44d783f4cdb8c5932bb02299724396dfae905b6669214",
       "source_lines": 305,
-      "reader_sha256": "6e9fa267616137e7eaaf2b0254b1e840377193dd1aa2841c36bbc5fc21ce14e5",
+      "reader_sha256": "a3228dba3498b9c945f6512276b8f07ff92cde0fa242b3a47899b30ab0af2486",
       "reader_lines": 300,
       "summary": "standalone reader metadata export"
     },
@@ -44,7 +296,7 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "b7f69a4bdab3431aeab1861f81fb78fa905a6d410eb62de2af154d987337a71c",
+      "source_sha256": "9564c321dbb3b21c51f34ec2b01193a06691f36dfd5b2cd7c962c39b501c5d36",
       "source_lines": 51,
       "reader_sha256": "280380eae1f556cd2ab955c38f769cf45d6d0a56960f18c23729b9246556ff42",
       "reader_lines": 53,
@@ -52,7 +304,7 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "1ec7dcd90e13838844e306e640ac7c0c6e25053ff907c896b24af9f17881563d",
+      "source_sha256": "a975db0bec04fc928527ca24c137e8114696466e648f55bf2ea47c3e06c4dc4f",
       "source_lines": 133,
       "reader_sha256": "f0ccfd3ec1ffce1c1f436e0bb8451e8e167ca77c425f46c7a752c2a242c8db57",
       "reader_lines": 133,
