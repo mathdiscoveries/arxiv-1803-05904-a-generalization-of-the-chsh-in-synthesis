@@ -23,7 +23,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25534444"
     relationship: formalizes
     author_endorsement: participated
-    note: "Standalone formalization archive (5 compared theorems covering Parts 1 through 5). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-1803-05904-a-generalization-of-the-chsh-in-synthesis."
+    note: "Companion mathematical preprint (5 compared theorems covering Parts 1 through 5); this repository holds the accompanying Lean 4 formalization software archive. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-1803-05904-a-generalization-of-the-chsh-in-synthesis."
   - title: "A generalization of the CHSH inequality self-testing maximally entangled states of any local dimension"
     authors:
       - "Andrea Coladangelo"
