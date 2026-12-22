@@ -23,7 +23,7 @@ Formalizes all five main results on Coladangelo's generalized CHSH inequality
    and extraction error `≤ 24 * d * √ε` over arbitrary complex Hilbert spaces;
 2. Optimality of the `d * √ε` scaling rate (`≥ d * √ε / (2 * √2 * π)`) for `d ≥ 3`;
 3. Non-uniqueness of maximizing correlations at zero penalty for every `d ≥ 4`
-   (mismatch probability `0` vs `1 / d` at `(x, y) = (0, 0)`);
+   (probability `0` vs `1 / d` of outcomes in different layer-0 blocks at `(x, y) = (0, 0)`);
 4. Printed tilt equivalence, common-tilt bound `2 * √8 / J(u)` with robust `Φ_d` extraction,
    and refutation of self-testing for alternating unequal printed coefficients at every `δ ≥ 0`;
 5. Arbitrary tilts `|u_e| < 2` on the even cycle (`d ≥ 4`) at `δ ≥ 1/2`: unique strictly
