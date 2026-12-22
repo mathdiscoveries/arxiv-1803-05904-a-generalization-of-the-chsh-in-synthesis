@@ -1,0 +1,65 @@
+{
+  "title": "Coladangelo’s CHSH Test Certifies Maximal Entanglement Without Cross Penalties (Lean 4 Formalization)",
+  "upload_type": "software",
+  "description": "Standalone pure-kernel Lean 4 (v4.35.0 + Mathlib v4.35.0) formalization of a resolution of the cross-penalty question in Coladangelo's generalized CHSH inequality (arXiv:1803.05904v2), over arbitrary complex Hilbert spaces with Hilbert-Schmidt states and projective measurements. Proves all 5 compared theorems: the score bound L, its attainment, and robust self-testing of the maximally entangled state with error at most 24 d sqrt(epsilon) for connected layer graphs, with a disconnected-graph counterexample; an optimal-scaling lower bound d sqrt(epsilon) / (2 sqrt(2) pi) for d >= 3; non-uniqueness of the maximizing correlation for d >= 4; a common-tilt bound with robust extraction and an alternating-coefficient refutation in even d >= 4; and, for arbitrary tilts in even d >= 4 with penalty at least 1/2, a unique simplex maximizer, zero cross penalty, a unique correlation table, and robust extraction. Zero sorry in proofs, zero native_decide, standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "license": "apache-2.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/arxiv-1803-05904-a-generalization-of-the-chsh-in-synthesis",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:1803.05904",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1103/PhysRevA.98.052115",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25168474",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1038/ncomms15485",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1038/s41534-021-00490-3",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1911.01593",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://doi.org/10.1103/PhysRevA.91.052111",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formalization",
+    "self-testing",
+    "CHSH inequality",
+    "maximally entangled states",
+    "Bell inequalities",
+    "Hilbert spaces",
+    "quantum information"
+  ]
+}

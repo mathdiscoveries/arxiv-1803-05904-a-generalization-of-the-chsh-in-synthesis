@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ColadangeloCHSHNoCross.theorem1_max_and_robust_selftesting",
+    "ColadangeloCHSHNoCross.theorem2_optimal_scaling_rate",
+    "ColadangeloCHSHNoCross.theorem3_maximizing_correlation_nonuniqueness",
+    "ColadangeloCHSHNoCross.theorem4_common_tilt_and_alternating_refutation",
+    "ColadangeloCHSHNoCross.theorem5_arbitrary_tilt_robust_selftesting_and_uniqueness"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

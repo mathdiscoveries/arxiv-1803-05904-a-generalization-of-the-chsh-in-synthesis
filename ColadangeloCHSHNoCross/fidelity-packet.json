@@ -1,0 +1,764 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.IsConnectedLayerGraph",
+      "type": "{d L : ℕ} → (Fin L → ColadangeloCHSHNoCross.LayerPartition d) → Prop",
+      "value": "fun {d L : ℕ} (layers : Fin L → ColadangeloCHSHNoCross.LayerPartition d) =>\n  ∀ (u v : Fin d), Relation.ReflTransGen (ColadangeloCHSHNoCross.layerAdj layers) u v"
+    },
+    {
+      "equations": [
+        {
+          "name": "ColadangeloCHSHNoCross.IsHilbertSchmidt.eq_1",
+          "statement": "∀ {H_A : Type uA} {H_B : Type uB} [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : CompleteSpace H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : CompleteSpace H_B] (Ψ : StrongDual ℂ H_B →L[ℂ] H_A), ColadangeloCHSHNoCross.IsHilbertSchmidt Ψ = Summable fun (i : (↑⋯.choose : Type uB)) => ‖(Ψ : StrongDual ℂ H_B → H_A) ((InnerProductSpace.toDual ℂ H_B : H_B → StrongDual ℂ H_B) ((ColadangeloCHSHNoCross.chosenHilbertBasis H_B : (↑⋯.choose : Type uB) → H_B) i))‖ ^ 2"
+        }
+      ],
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.IsHilbertSchmidt",
+      "type": "{H_A : Type uA} →\n  {H_B : Type uB} →\n    [inst : NormedAddCommGroup H_A] →\n      [inst_1 : InnerProductSpace ℂ H_A] →\n        [CompleteSpace H_A] →\n          [inst_3 : NormedAddCommGroup H_B] →\n            [inst_4 : InnerProductSpace ℂ H_B] → [CompleteSpace H_B] → (StrongDual ℂ H_B →L[ℂ] H_A) → Prop",
+      "value": "fun {H_A : Type uA} {H_B : Type uB} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [CompleteSpace H_A]\n    [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B] (Ψ : StrongDual ℂ H_B →L[ℂ] H_A) =>\n  Summable fun (i : ↑⋯.choose) =>\n    ‖Ψ ((InnerProductSpace.toDual ℂ H_B) ((ColadangeloCHSHNoCross.chosenHilbertBasis H_B) i))‖ ^ 2",
+      "value_typed": "fun {H_A : Type uA} {H_B : Type uB} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [CompleteSpace H_A]\n    [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B] (Ψ : StrongDual ℂ H_B →L[ℂ] H_A) =>\n  Summable fun (i : (↑⋯.choose : Type uB)) =>\n    ‖(Ψ : StrongDual ℂ H_B → H_A)\n          ((InnerProductSpace.toDual ℂ H_B : H_B → StrongDual ℂ H_B)\n            ((ColadangeloCHSHNoCross.chosenHilbertBasis H_B : (↑⋯.choose : Type uB) → H_B) i))‖ ^\n      2"
+    },
+    {
+      "equations": [
+        {
+          "name": "ColadangeloCHSHNoCross.IsPVM.eq_1",
+          "statement": "∀ {d : ℕ} {H : Type uA} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (M : Fin d → H →L[ℂ] H), ColadangeloCHSHNoCross.IsPVM M = ((∀ (a : Fin d), (ContinuousLinearMap.adjoint : (H →L[ℂ] H) → H →L[ℂ] H) (M a) = M a) ∧ (∀ (a : Fin d), M a * M a = M a) ∧ (∀ (a b : Fin d), a ≠ b → M a * M b = 0) ∧ ∑ a : Fin d, M a = 1)"
+        }
+      ],
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.IsPVM",
+      "type": "{d : ℕ} →\n  {H : Type uA} →\n    [inst : NormedAddCommGroup H] → [inst_1 : InnerProductSpace ℂ H] → [CompleteSpace H] → (Fin d → H →L[ℂ] H) → Prop",
+      "value": "fun {d : ℕ} {H : Type uA} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (M : Fin d → H →L[ℂ] H) =>\n  (∀ (a : Fin d), ContinuousLinearMap.adjoint (M a) = M a) ∧\n    (∀ (a : Fin d), M a * M a = M a) ∧ (∀ (a b : Fin d), a ≠ b → M a * M b = 0) ∧ ∑ a : Fin d, M a = 1",
+      "value_typed": "fun {d : ℕ} {H : Type uA} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (M : Fin d → H →L[ℂ] H) =>\n  (∀ (a : Fin d), (ContinuousLinearMap.adjoint : (H →L[ℂ] H) → H →L[ℂ] H) (M a) = M a) ∧\n    (∀ (a : Fin d), M a * M a = M a) ∧ (∀ (a b : Fin d), a ≠ b → M a * M b = 0) ∧ ∑ a : Fin d, M a = 1"
+    },
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.IsProbSimplex",
+      "type": "{d : ℕ} → (Fin d → ℝ) → Prop",
+      "value": "fun {d : ℕ} (z : Fin d → ℝ) => (∀ (i : Fin d), 0 ≤ z i) ∧ ∑ i : Fin d, z i = 1"
+    },
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.IsUnitBipartiteState",
+      "type": "{H_A : Type uA} →\n  {H_B : Type uB} →\n    [inst : NormedAddCommGroup H_A] →\n      [inst_1 : InnerProductSpace ℂ H_A] →\n        [CompleteSpace H_A] →\n          [inst_3 : NormedAddCommGroup H_B] →\n            [inst_4 : InnerProductSpace ℂ H_B] → [CompleteSpace H_B] → (StrongDual ℂ H_B →L[ℂ] H_A) → Prop",
+      "value": "fun {H_A : Type uA} {H_B : Type uB} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [CompleteSpace H_A]\n    [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B] (Ψ : StrongDual ℂ H_B →L[ℂ] H_A) =>\n  ColadangeloCHSHNoCross.IsHilbertSchmidt Ψ ∧ ColadangeloCHSHNoCross.hsNormSq Ψ = 1"
+    },
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.IsValidLayerPartition",
+      "type": "{d : ℕ} → ColadangeloCHSHNoCross.LayerPartition d → Prop",
+      "value": "fun {d : ℕ} (P : ColadangeloCHSHNoCross.LayerPartition d) =>\n  have verts := List.flatMap (fun (e : Fin d × Fin d) => [e.1, e.2]) P.pairs ++ P.singletons;\n  verts.Nodup ∧ ∀ (v : Fin d), v ∈ verts"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "pairs",
+              "type": "List (Fin d × Fin d)"
+            },
+            {
+              "binder": "explicit",
+              "name": "singletons",
+              "type": "List (Fin d)"
+            }
+          ],
+          "name": "ColadangeloCHSHNoCross.LayerPartition.mk",
+          "type": "{d : ℕ} → List (Fin d × Fin d) → List (Fin d) → ColadangeloCHSHNoCross.LayerPartition d"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "pairs",
+          "projection": "ColadangeloCHSHNoCross.LayerPartition.pairs",
+          "type": "List (Fin d × Fin d)"
+        },
+        {
+          "binder": "explicit",
+          "name": "singletons",
+          "projection": "ColadangeloCHSHNoCross.LayerPartition.singletons",
+          "type": "List (Fin d)"
+        }
+      ],
+      "kind": "structure",
+      "name": "ColadangeloCHSHNoCross.LayerPartition",
+      "type": "ℕ → Type"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "psi",
+              "type": "StrongDual ℂ H_B →L[ℂ] H_A"
+            },
+            {
+              "binder": "explicit",
+              "name": "psi_unit",
+              "type": "ColadangeloCHSHNoCross.IsUnitBipartiteState psi"
+            },
+            {
+              "binder": "explicit",
+              "name": "A",
+              "type": "Fin (L + 1) → Fin d → H_A →L[ℂ] H_A"
+            },
+            {
+              "binder": "explicit",
+              "name": "B",
+              "type": "Fin (2 * L) → Fin d → H_B →L[ℂ] H_B"
+            },
+            {
+              "binder": "explicit",
+              "name": "A_pvm",
+              "type": "∀ (x : Fin (L + 1)), ColadangeloCHSHNoCross.IsPVM (A x)"
+            },
+            {
+              "binder": "explicit",
+              "name": "B_pvm",
+              "type": "∀ (y : Fin (2 * L)), ColadangeloCHSHNoCross.IsPVM (B y)"
+            }
+          ],
+          "name": "ColadangeloCHSHNoCross.QuantumStrategy.mk",
+          "type": "{d L : ℕ} →\n  {H_A : Type uA} →\n    {H_B : Type uB} →\n      [inst : NormedAddCommGroup H_A] →\n        [inst_1 : InnerProductSpace ℂ H_A] →\n          [inst_2 : CompleteSpace H_A] →\n            [inst_3 : NormedAddCommGroup H_B] →\n              [inst_4 : InnerProductSpace ℂ H_B] →\n                [inst_5 : CompleteSpace H_B] →\n                  (psi : StrongDual ℂ H_B →L[ℂ] H_A) →\n                    ColadangeloCHSHNoCross.IsUnitBipartiteState psi →\n                      (A : Fin (L + 1) → Fin d → H_A →L[ℂ] H_A) →\n                        (B : Fin (2 * L) → Fin d → H_B →L[ℂ] H_B) →\n                          (∀ (x : Fin (L + 1)), ColadangeloCHSHNoCross.IsPVM (A x)) →\n                            (∀ (y : Fin (2 * L)), ColadangeloCHSHNoCross.IsPVM (B y)) →\n                              ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "psi",
+          "projection": "ColadangeloCHSHNoCross.QuantumStrategy.psi",
+          "type": "StrongDual ℂ H_B →L[ℂ] H_A"
+        },
+        {
+          "binder": "explicit",
+          "name": "psi_unit",
+          "projection": "ColadangeloCHSHNoCross.QuantumStrategy.psi_unit",
+          "type": "ColadangeloCHSHNoCross.IsUnitBipartiteState psi"
+        },
+        {
+          "binder": "explicit",
+          "name": "A",
+          "projection": "ColadangeloCHSHNoCross.QuantumStrategy.A",
+          "type": "Fin (L + 1) → Fin d → H_A →L[ℂ] H_A"
+        },
+        {
+          "binder": "explicit",
+          "name": "B",
+          "projection": "ColadangeloCHSHNoCross.QuantumStrategy.B",
+          "type": "Fin (2 * L) → Fin d → H_B →L[ℂ] H_B"
+        },
+        {
+          "binder": "explicit",
+          "name": "A_pvm",
+          "projection": "ColadangeloCHSHNoCross.QuantumStrategy.A_pvm",
+          "type": "∀ (x : Fin (L + 1)), ColadangeloCHSHNoCross.IsPVM (A x)"
+        },
+        {
+          "binder": "explicit",
+          "name": "B_pvm",
+          "projection": "ColadangeloCHSHNoCross.QuantumStrategy.B_pvm",
+          "type": "∀ (y : Fin (2 * L)), ColadangeloCHSHNoCross.IsPVM (B y)"
+        }
+      ],
+      "kind": "structure",
+      "name": "ColadangeloCHSHNoCross.QuantumStrategy",
+      "type": "ℕ →\n  ℕ →\n    (H_A : Type uA) →\n      (H_B : Type uB) →\n        [inst : NormedAddCommGroup H_A] →\n          [InnerProductSpace ℂ H_A] →\n            [CompleteSpace H_A] →\n              [inst : NormedAddCommGroup H_B] → [InnerProductSpace ℂ H_B] → [CompleteSpace H_B] → Type (max uA uB)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.alternatingCoeff",
+      "type": "(d : ℕ) → ℝ → Fin d → ℝ",
+      "value": "fun (d : ℕ) (r : ℝ) (i : Fin d) => (if ↑i % 2 = 0 then 1 else r) / √(↑d / 2 * (1 + r ^ 2))",
+      "value_typed": "fun (d : ℕ) (r : ℝ) (i : Fin d) => (if (↑i : ℕ) % 2 = 0 then 1 else r) / √((↑d : ℝ) / 2 * (1 + r ^ 2))"
+    },
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.bornProb",
+      "type": "{H_A : Type uA} →\n  {H_B : Type uB} →\n    [inst : NormedAddCommGroup H_A] →\n      [inst_1 : InnerProductSpace ℂ H_A] →\n        [CompleteSpace H_A] →\n          [inst_3 : NormedAddCommGroup H_B] →\n            [inst_4 : InnerProductSpace ℂ H_B] →\n              [CompleteSpace H_B] → (StrongDual ℂ H_B →L[ℂ] H_A) → (H_A →L[ℂ] H_A) → (H_B →L[ℂ] H_B) → ℝ",
+      "value": "fun {H_A : Type uA} {H_B : Type uB} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [CompleteSpace H_A]\n    [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B] (Ψ : StrongDual ℂ H_B →L[ℂ] H_A)\n    (A : H_A →L[ℂ] H_A) (B : H_B →L[ℂ] H_B) =>\n  (ColadangeloCHSHNoCross.hsInner Ψ (ColadangeloCHSHNoCross.tensorAct A B Ψ)).re"
+    },
+    {
+      "equations": [
+        {
+          "name": "ColadangeloCHSHNoCross.chosenHilbertBasis.eq_1",
+          "statement": "∀ (H : Type uB) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H], ColadangeloCHSHNoCross.chosenHilbertBasis H = ⋯.choose"
+        }
+      ],
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.chosenHilbertBasis",
+      "type": "(H : Type uB) →\n  [inst : NormedAddCommGroup H] →\n    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → HilbertBasis ↑⋯.choose ℂ H",
+      "type_typed": "(H : Type uB) →\n  [inst : NormedAddCommGroup H] →\n    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → HilbertBasis (↑⋯.choose : Type uB) ℂ H",
+      "value": "fun (H : Type uB) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] => ⋯.choose"
+    },
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.crossPenalty",
+      "type": "{d : ℕ} →\n  4 ≤ d →\n    {H_A : Type uA} →\n      {H_B : Type uB} →\n        [inst : NormedAddCommGroup H_A] →\n          [inst_1 : InnerProductSpace ℂ H_A] →\n            [inst_2 : CompleteSpace H_A] →\n              [inst_3 : NormedAddCommGroup H_B] →\n                [inst_4 : InnerProductSpace ℂ H_B] →\n                  [inst_5 : CompleteSpace H_B] → ColadangeloCHSHNoCross.QuantumStrategy d 2 H_A H_B → ℝ",
+      "value": "fun {d : ℕ} (hd : 4 ≤ d) {H_A : Type uA} {H_B : Type uB} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A]\n    [CompleteSpace H_A] [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B]\n    (S : ColadangeloCHSHNoCross.QuantumStrategy d 2 H_A H_B) =>\n  ∑ l : Fin 2,\n    ∑ r : Fin 2, ∑ s : Fin 2, ColadangeloCHSHNoCross.diffBlockProb (ColadangeloCHSHNoCross.evenTwoLayers d hd) S l r s"
+    },
+    {
+      "equations": [
+        {
+          "name": "ColadangeloCHSHNoCross.cycleEdge.eq_1",
+          "statement": "∀ {d : ℕ} (k : Fin d), ColadangeloCHSHNoCross.cycleEdge k = (k, ⟨((↑k : ℕ) + 1) % d, ⋯⟩)"
+        }
+      ],
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.cycleEdge",
+      "type": "{d : ℕ} → Fin d → Fin d × Fin d",
+      "value": "fun {d : ℕ} (k : Fin d) => (k, ⟨(↑k + 1) % d, ⋯⟩)",
+      "value_typed": "fun {d : ℕ} (k : Fin d) => (k, ⟨((↑k : ℕ) + 1) % d, ⋯⟩)"
+    },
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.diffBlockProb",
+      "type": "{d L : ℕ} →\n  {H_A : Type uA} →\n    {H_B : Type uB} →\n      [inst : NormedAddCommGroup H_A] →\n        [inst_1 : InnerProductSpace ℂ H_A] →\n          [inst_2 : CompleteSpace H_A] →\n            [inst_3 : NormedAddCommGroup H_B] →\n              [inst_4 : InnerProductSpace ℂ H_B] →\n                [inst_5 : CompleteSpace H_B] →\n                  (Fin L → ColadangeloCHSHNoCross.LayerPartition d) →\n                    ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B → Fin L → Fin 2 → Fin 2 → ℝ",
+      "value": "fun {d L : ℕ} {H_A : Type uA} {H_B : Type uB} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [CompleteSpace H_A]\n    [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B]\n    (layers : Fin L → ColadangeloCHSHNoCross.LayerPartition d) (S : ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B)\n    (l : Fin L) (r s : Fin 2) =>\n  ∑ a : Fin d,\n    ∑ b : Fin d,\n      if ColadangeloCHSHNoCross.sameBlock (layers l) a b = true then 0\n      else\n        ColadangeloCHSHNoCross.stratProb S (ColadangeloCHSHNoCross.layerAliceQ l r)\n          (ColadangeloCHSHNoCross.layerBobQ l s) a b"
+    },
+    {
+      "equations": [
+        {
+          "name": "ColadangeloCHSHNoCross.evenTwoLayers.eq_1",
+          "statement": "∀ (d : ℕ) (hd : 4 ≤ d) (l : Fin 2), ColadangeloCHSHNoCross.evenTwoLayers d hd l = { pairs := List.map (fun (m : ℕ) => (⟨(2 * m + (↑l : ℕ)) % d, ⋯⟩, ⟨(2 * m + (↑l : ℕ) + 1) % d, ⋯⟩)) (List.range (d / 2)), singletons := [] }"
+        }
+      ],
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.evenTwoLayers",
+      "type": "(d : ℕ) → 4 ≤ d → Fin 2 → ColadangeloCHSHNoCross.LayerPartition d",
+      "value": "fun (d : ℕ) (hd : 4 ≤ d) (l : Fin 2) =>\n  have hd0 := ⋯;\n  { pairs := List.map (fun (m : ℕ) => (⟨(2 * m + ↑l) % d, ⋯⟩, ⟨(2 * m + ↑l + 1) % d, ⋯⟩)) (List.range (d / 2)),\n    singletons := [] }",
+      "value_typed": "fun (d : ℕ) (hd : 4 ≤ d) (l : Fin 2) =>\n  have hd0 := ⋯;\n  {\n    pairs :=\n      List.map (fun (m : ℕ) => (⟨(2 * m + (↑l : ℕ)) % d, ⋯⟩, ⟨(2 * m + (↑l : ℕ) + 1) % d, ⋯⟩)) (List.range (d / 2)),\n    singletons := [] }"
+    },
+    {
+      "equations": [
+        {
+          "name": "ColadangeloCHSHNoCross.extractionError.eq_1",
+          "statement": "∀ {d : ℕ} {H_A : Type uA} {H_B : Type uB} {H'_A : Type uA'} {H'_B : Type uB'} [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : CompleteSpace H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : CompleteSpace H_B] [inst_6 : NormedAddCommGroup H'_A] [inst_7 : InnerProductSpace ℂ H'_A] [inst_8 : CompleteSpace H'_A] [inst_9 : NormedAddCommGroup H'_B] [inst_10 : InnerProductSpace ℂ H'_B] [inst_11 : CompleteSpace H'_B] (c : Fin d → ℝ) (ψ : StrongDual ℂ H_B →L[ℂ] H_A) (V_A : H_A →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_A) (V_B : H_B →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_B) (ξ : StrongDual ℂ H'_B →L[ℂ] H'_A), ColadangeloCHSHNoCross.extractionError c ψ V_A V_B ξ = √(∑ i : Fin d, ∑ j : Fin d, ColadangeloCHSHNoCross.hsNormSq (ColadangeloCHSHNoCross.tensorAct (ColadangeloCHSHNoCross.piLpCoordProj i ∘SL V_A.toContinuousLinearMap) (ColadangeloCHSHNoCross.piLpCoordProj j ∘SL V_B.toContinuousLinearMap) ψ - if i = j then (↑(c i) : ℂ) • ξ else 0))"
+        }
+      ],
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.extractionError",
+      "type": "{d : ℕ} →\n  {H_A : Type uA} →\n    {H_B : Type uB} →\n      {H'_A : Type uA'} →\n        {H'_B : Type uB'} →\n          [inst : NormedAddCommGroup H_A] →\n            [inst_1 : InnerProductSpace ℂ H_A] →\n              [CompleteSpace H_A] →\n                [inst_3 : NormedAddCommGroup H_B] →\n                  [inst_4 : InnerProductSpace ℂ H_B] →\n                    [CompleteSpace H_B] →\n                      [inst_6 : NormedAddCommGroup H'_A] →\n                        [inst_7 : InnerProductSpace ℂ H'_A] →\n                          [CompleteSpace H'_A] →\n                            [inst_9 : NormedAddCommGroup H'_B] →\n                              [inst_10 : InnerProductSpace ℂ H'_B] →\n                                [CompleteSpace H'_B] →\n                                  (Fin d → ℝ) →\n                                    (StrongDual ℂ H_B →L[ℂ] H_A) →\n                                      (H_A →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_A) →\n                                        (H_B →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_B) → (StrongDual ℂ H'_B →L[ℂ] H'_A) → ℝ",
+      "value": "fun {d : ℕ} {H_A : Type uA} {H_B : Type uB} {H'_A : Type uA'} {H'_B : Type uB'} [NormedAddCommGroup H_A]\n    [InnerProductSpace ℂ H_A] [CompleteSpace H_A] [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B]\n    [NormedAddCommGroup H'_A] [InnerProductSpace ℂ H'_A] [CompleteSpace H'_A] [NormedAddCommGroup H'_B]\n    [InnerProductSpace ℂ H'_B] [CompleteSpace H'_B] (c : Fin d → ℝ) (ψ : StrongDual ℂ H_B →L[ℂ] H_A)\n    (V_A : H_A →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_A) (V_B : H_B →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_B)\n    (ξ : StrongDual ℂ H'_B →L[ℂ] H'_A) =>\n  √(∑ i : Fin d,\n      ∑ j : Fin d,\n        ColadangeloCHSHNoCross.hsNormSq\n          (ColadangeloCHSHNoCross.tensorAct (ColadangeloCHSHNoCross.piLpCoordProj i ∘SL V_A.toContinuousLinearMap)\n              (ColadangeloCHSHNoCross.piLpCoordProj j ∘SL V_B.toContinuousLinearMap) ψ -\n            if i = j then ↑(c i) • ξ else 0))",
+      "value_typed": "fun {d : ℕ} {H_A : Type uA} {H_B : Type uB} {H'_A : Type uA'} {H'_B : Type uB'} [NormedAddCommGroup H_A]\n    [InnerProductSpace ℂ H_A] [CompleteSpace H_A] [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B]\n    [NormedAddCommGroup H'_A] [InnerProductSpace ℂ H'_A] [CompleteSpace H'_A] [NormedAddCommGroup H'_B]\n    [InnerProductSpace ℂ H'_B] [CompleteSpace H'_B] (c : Fin d → ℝ) (ψ : StrongDual ℂ H_B →L[ℂ] H_A)\n    (V_A : H_A →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_A) (V_B : H_B →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_B)\n    (ξ : StrongDual ℂ H'_B →L[ℂ] H'_A) =>\n  √(∑ i : Fin d,\n      ∑ j : Fin d,\n        ColadangeloCHSHNoCross.hsNormSq\n          (ColadangeloCHSHNoCross.tensorAct (ColadangeloCHSHNoCross.piLpCoordProj i ∘SL V_A.toContinuousLinearMap)\n              (ColadangeloCHSHNoCross.piLpCoordProj j ∘SL V_B.toContinuousLinearMap) ψ -\n            if i = j then (↑(c i) : ℂ) • ξ else 0))"
+    },
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.hsInner",
+      "type": "{H_A : Type uA} →\n  {H_B : Type uB} →\n    [inst : NormedAddCommGroup H_A] →\n      [inst_1 : InnerProductSpace ℂ H_A] →\n        [CompleteSpace H_A] →\n          [inst_3 : NormedAddCommGroup H_B] →\n            [inst_4 : InnerProductSpace ℂ H_B] →\n              [CompleteSpace H_B] → (StrongDual ℂ H_B →L[ℂ] H_A) → (StrongDual ℂ H_B →L[ℂ] H_A) → ℂ",
+      "value": "fun {H_A : Type uA} {H_B : Type uB} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [CompleteSpace H_A]\n    [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B] (Ψ Φ : StrongDual ℂ H_B →L[ℂ] H_A) =>\n  ∑' (i : ↑⋯.choose),\n    inner ℂ (Ψ ((InnerProductSpace.toDual ℂ H_B) ((ColadangeloCHSHNoCross.chosenHilbertBasis H_B) i)))\n      (Φ ((InnerProductSpace.toDual ℂ H_B) ((ColadangeloCHSHNoCross.chosenHilbertBasis H_B) i)))",
+      "value_typed": "fun {H_A : Type uA} {H_B : Type uB} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [CompleteSpace H_A]\n    [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B] (Ψ Φ : StrongDual ℂ H_B →L[ℂ] H_A) =>\n  ∑' (i : (↑⋯.choose : Type uB)),\n    inner ℂ\n      ((Ψ : StrongDual ℂ H_B → H_A)\n        ((InnerProductSpace.toDual ℂ H_B : H_B → StrongDual ℂ H_B)\n          ((ColadangeloCHSHNoCross.chosenHilbertBasis H_B : (↑⋯.choose : Type uB) → H_B) i)))\n      ((Φ : StrongDual ℂ H_B → H_A)\n        ((InnerProductSpace.toDual ℂ H_B : H_B → StrongDual ℂ H_B)\n          ((ColadangeloCHSHNoCross.chosenHilbertBasis H_B : (↑⋯.choose : Type uB) → H_B) i)))"
+    },
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.hsNormSq",
+      "type": "{H_A : Type uA} →\n  {H_B : Type uB} →\n    [inst : NormedAddCommGroup H_A] →\n      [inst_1 : InnerProductSpace ℂ H_A] →\n        [CompleteSpace H_A] →\n          [inst_3 : NormedAddCommGroup H_B] →\n            [inst_4 : InnerProductSpace ℂ H_B] → [CompleteSpace H_B] → (StrongDual ℂ H_B →L[ℂ] H_A) → ℝ",
+      "value": "fun {H_A : Type uA} {H_B : Type uB} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [CompleteSpace H_A]\n    [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B] (Ψ : StrongDual ℂ H_B →L[ℂ] H_A) =>\n  ∑' (i : ↑⋯.choose), ‖Ψ ((InnerProductSpace.toDual ℂ H_B) ((ColadangeloCHSHNoCross.chosenHilbertBasis H_B) i))‖ ^ 2",
+      "value_typed": "fun {H_A : Type uA} {H_B : Type uB} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [CompleteSpace H_A]\n    [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B] (Ψ : StrongDual ℂ H_B →L[ℂ] H_A) =>\n  ∑' (i : (↑⋯.choose : Type uB)),\n    ‖(Ψ : StrongDual ℂ H_B → H_A)\n          ((InnerProductSpace.toDual ℂ H_B : H_B → StrongDual ℂ H_B)\n            ((ColadangeloCHSHNoCross.chosenHilbertBasis H_B : (↑⋯.choose : Type uB) → H_B) i))‖ ^\n      2"
+    },
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.layerAdj",
+      "type": "{d L : ℕ} → (Fin L → ColadangeloCHSHNoCross.LayerPartition d) → Fin d → Fin d → Prop",
+      "value": "fun {d L : ℕ} (layers : Fin L → ColadangeloCHSHNoCross.LayerPartition d) (u v : Fin d) =>\n  ∃ (l : Fin L), (u, v) ∈ (layers l).pairs ∨ (v, u) ∈ (layers l).pairs"
+    },
+    {
+      "equations": [
+        {
+          "name": "ColadangeloCHSHNoCross.layerAliceQ.eq_1",
+          "statement": "∀ {L : ℕ} (l : Fin L) (r : Fin 2), ColadangeloCHSHNoCross.layerAliceQ l r = if (↑r : ℕ) = 0 then 0 else ⟨(↑l : ℕ) + 1, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.layerAliceQ",
+      "type": "{L : ℕ} → Fin L → Fin 2 → Fin (L + 1)",
+      "value": "fun {L : ℕ} (l : Fin L) (r : Fin 2) => if ↑r = 0 then 0 else ⟨↑l + 1, ⋯⟩",
+      "value_typed": "fun {L : ℕ} (l : Fin L) (r : Fin 2) => if (↑r : ℕ) = 0 then 0 else ⟨(↑l : ℕ) + 1, ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "ColadangeloCHSHNoCross.layerBobQ.eq_1",
+          "statement": "∀ {L : ℕ} (l : Fin L) (s : Fin 2), ColadangeloCHSHNoCross.layerBobQ l s = ⟨2 * (↑l : ℕ) + (↑s : ℕ), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.layerBobQ",
+      "type": "{L : ℕ} → Fin L → Fin 2 → Fin (2 * L)",
+      "value": "fun {L : ℕ} (l : Fin L) (s : Fin 2) => ⟨2 * ↑l + ↑s, ⋯⟩",
+      "value_typed": "fun {L : ℕ} (l : Fin L) (s : Fin 2) => ⟨2 * (↑l : ℕ) + (↑s : ℕ), ⋯⟩"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.maxEntCoeff",
+      "type": "(d : ℕ) → Fin d → ℝ",
+      "value": "fun (d : ℕ) (x : Fin d) => 1 / √↑d",
+      "value_typed": "fun (d : ℕ) (x : Fin d) => 1 / √(↑d : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.objW",
+      "type": "{d : ℕ} → (Fin d → ℝ) → (Fin d → ℝ) → ℝ",
+      "value": "fun {d : ℕ} (u z : Fin d → ℝ) =>\n  ∑ k : Fin d,\n    have e := ColadangeloCHSHNoCross.cycleEdge k;\n    (2 * √((z e.1 + z e.2) ^ 2 + 4 * z e.1 * z e.2) + u k * (z e.1 - z e.2)) / ColadangeloCHSHNoCross.tiltJ (u k)"
+    },
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.pairCHSH",
+      "type": "{d L : ℕ} →\n  {H_A : Type uA} →\n    {H_B : Type uB} →\n      [inst : NormedAddCommGroup H_A] →\n        [inst_1 : InnerProductSpace ℂ H_A] →\n          [inst_2 : CompleteSpace H_A] →\n            [inst_3 : NormedAddCommGroup H_B] →\n              [inst_4 : InnerProductSpace ℂ H_B] →\n                [inst_5 : CompleteSpace H_B] →\n                  ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B → Fin L → Fin d × Fin d → ℝ",
+      "value": "fun {d L : ℕ} {H_A : Type uA} {H_B : Type uB} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [CompleteSpace H_A]\n    [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B]\n    (S : ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B) (l : Fin L) (e : Fin d × Fin d) =>\n  ∑ r : Fin 2,\n    ∑ s : Fin 2,\n      (-1) ^ (↑r * ↑s) *\n        ∑ a : Fin d,\n          ∑ b : Fin d,\n            ColadangeloCHSHNoCross.pairSign e a * ColadangeloCHSHNoCross.pairSign e b *\n              ColadangeloCHSHNoCross.stratProb S (ColadangeloCHSHNoCross.layerAliceQ l r)\n                (ColadangeloCHSHNoCross.layerBobQ l s) a b",
+      "value_typed": "fun {d L : ℕ} {H_A : Type uA} {H_B : Type uB} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [CompleteSpace H_A]\n    [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B]\n    (S : ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B) (l : Fin L) (e : Fin d × Fin d) =>\n  ∑ r : Fin 2,\n    ∑ s : Fin 2,\n      (-1) ^ ((↑r : ℕ) * (↑s : ℕ)) *\n        ∑ a : Fin d,\n          ∑ b : Fin d,\n            ColadangeloCHSHNoCross.pairSign e a * ColadangeloCHSHNoCross.pairSign e b *\n              ColadangeloCHSHNoCross.stratProb S (ColadangeloCHSHNoCross.layerAliceQ l r)\n                (ColadangeloCHSHNoCross.layerBobQ l s) a b"
+    },
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.pairSign",
+      "type": "{d : ℕ} → Fin d × Fin d → Fin d → ℝ",
+      "value": "fun {d : ℕ} (e : Fin d × Fin d) (a : Fin d) => (if a = e.1 then 1 else 0) - if a = e.2 then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.paperLayerCount",
+      "type": "ℕ → ℕ",
+      "value": "fun (d : ℕ) => (if 2 < d then 1 else 0) + 1"
+    },
+    {
+      "equations": [
+        {
+          "name": "ColadangeloCHSHNoCross.paperLayers.eq_1",
+          "statement": "∀ (d : ℕ) (hd : 2 ≤ d) (l : Fin (ColadangeloCHSHNoCross.paperLayerCount d)), ColadangeloCHSHNoCross.paperLayers d hd l = { pairs := List.map (fun (m : ℕ) => (⟨(2 * m + (↑l : ℕ)) % d, ⋯⟩, ⟨(2 * m + (↑l : ℕ) + 1) % d, ⋯⟩)) (List.range (d / 2)), singletons := if d % 2 = 0 then [] else [⟨(d - 1 + (↑l : ℕ)) % d, ⋯⟩] }"
+        }
+      ],
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.paperLayers",
+      "type": "(d : ℕ) → 2 ≤ d → Fin (ColadangeloCHSHNoCross.paperLayerCount d) → ColadangeloCHSHNoCross.LayerPartition d",
+      "value": "fun (d : ℕ) (hd : 2 ≤ d) (l : Fin (ColadangeloCHSHNoCross.paperLayerCount d)) =>\n  have hd0 := ⋯;\n  { pairs := List.map (fun (m : ℕ) => (⟨(2 * m + ↑l) % d, ⋯⟩, ⟨(2 * m + ↑l + 1) % d, ⋯⟩)) (List.range (d / 2)),\n    singletons := if d % 2 = 0 then [] else [⟨(d - 1 + ↑l) % d, ⋯⟩] }",
+      "value_typed": "fun (d : ℕ) (hd : 2 ≤ d) (l : Fin (ColadangeloCHSHNoCross.paperLayerCount d)) =>\n  have hd0 := ⋯;\n  {\n    pairs :=\n      List.map (fun (m : ℕ) => (⟨(2 * m + (↑l : ℕ)) % d, ⋯⟩, ⟨(2 * m + (↑l : ℕ) + 1) % d, ⋯⟩)) (List.range (d / 2)),\n    singletons := if d % 2 = 0 then [] else [⟨(d - 1 + (↑l : ℕ)) % d, ⋯⟩] }"
+    },
+    {
+      "equations": [
+        {
+          "name": "ColadangeloCHSHNoCross.piLpCoordProj.eq_1",
+          "statement": "∀ {d : ℕ} {H' : Type uA} [inst : NormedAddCommGroup H'] [inst_1 : InnerProductSpace ℂ H'] [inst_2 : CompleteSpace H'] (i : Fin d), ColadangeloCHSHNoCross.piLpCoordProj i = PiLp.proj 2 (fun (x : Fin d) => H') i"
+        }
+      ],
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.piLpCoordProj",
+      "type": "{d : ℕ} →\n  {H' : Type uA} →\n    [inst : NormedAddCommGroup H'] →\n      [inst_1 : InnerProductSpace ℂ H'] → [CompleteSpace H'] → Fin d → (PiLp 2 fun (x : Fin d) => H') →L[ℂ] H'",
+      "value": "fun {d : ℕ} {H' : Type uA} [NormedAddCommGroup H'] [InnerProductSpace ℂ H'] [CompleteSpace H'] (i : Fin d) =>\n  PiLp.proj 2 (fun (x : Fin d) => H') i"
+    },
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.printedT",
+      "type": "{d : ℕ} → (Fin d → ℝ) → Fin d → ℝ",
+      "value": "fun {d : ℕ} (c : Fin d → ℝ) (k : Fin d) =>\n  have e := ColadangeloCHSHNoCross.cycleEdge k;\n  (c e.1 ^ 2 - c e.2 ^ 2) / (c e.1 ^ 2 + c e.2 ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.printedU",
+      "type": "{d : ℕ} → (Fin d → ℝ) → Fin d → ℝ",
+      "value": "fun {d : ℕ} (c : Fin d → ℝ) (k : Fin d) =>\n  have t := ColadangeloCHSHNoCross.printedT c k;\n  2 * |t| / √(2 - t ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.sameBlock",
+      "type": "{d : ℕ} → ColadangeloCHSHNoCross.LayerPartition d → Fin d → Fin d → Bool",
+      "value": "fun {d : ℕ} (P : ColadangeloCHSHNoCross.LayerPartition d) (a b : Fin d) =>\n  (P.pairs.any fun (e : Fin d × Fin d) => (a == e.1 || a == e.2) && (b == e.1 || b == e.2)) ||\n    a == b && P.singletons.any fun (i : Fin d) => i == a"
+    },
+    {
+      "equations": [
+        {
+          "name": "ColadangeloCHSHNoCross.scoreF.eq_1",
+          "statement": "∀ {d : ℕ} (hd : 4 ≤ d) {H_A : Type uA} {H_B : Type uB} [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : CompleteSpace H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : CompleteSpace H_B] (u : Fin d → ℝ) (δ : ℝ) (S : ColadangeloCHSHNoCross.QuantumStrategy d 2 H_A H_B),\n  ColadangeloCHSHNoCross.scoreF hd u δ S =\n    (∑ k : Fin d,\n        have e := ColadangeloCHSHNoCross.cycleEdge k;\n        have l := ⟨(↑k : ℕ) % 2, ⋯⟩;\n        (ColadangeloCHSHNoCross.pairCHSH S l e + u k * (ColadangeloCHSHNoCross.stratMargA S e.1 - ColadangeloCHSHNoCross.stratMargA S e.2)) / ColadangeloCHSHNoCross.tiltJ (u k)) -\n      δ * ColadangeloCHSHNoCross.crossPenalty hd S"
+        }
+      ],
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.scoreF",
+      "type": "{d : ℕ} →\n  4 ≤ d →\n    {H_A : Type uA} →\n      {H_B : Type uB} →\n        [inst : NormedAddCommGroup H_A] →\n          [inst_1 : InnerProductSpace ℂ H_A] →\n            [inst_2 : CompleteSpace H_A] →\n              [inst_3 : NormedAddCommGroup H_B] →\n                [inst_4 : InnerProductSpace ℂ H_B] →\n                  [inst_5 : CompleteSpace H_B] →\n                    (Fin d → ℝ) → ℝ → ColadangeloCHSHNoCross.QuantumStrategy d 2 H_A H_B → ℝ",
+      "value": "fun {d : ℕ} (hd : 4 ≤ d) {H_A : Type uA} {H_B : Type uB} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A]\n    [CompleteSpace H_A] [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B] (u : Fin d → ℝ) (δ : ℝ)\n    (S : ColadangeloCHSHNoCross.QuantumStrategy d 2 H_A H_B) =>\n  (∑ k : Fin d,\n      have e := ColadangeloCHSHNoCross.cycleEdge k;\n      have l := ⟨↑k % 2, ⋯⟩;\n      (ColadangeloCHSHNoCross.pairCHSH S l e +\n          u k * (ColadangeloCHSHNoCross.stratMargA S e.1 - ColadangeloCHSHNoCross.stratMargA S e.2)) /\n        ColadangeloCHSHNoCross.tiltJ (u k)) -\n    δ * ColadangeloCHSHNoCross.crossPenalty hd S",
+      "value_typed": "fun {d : ℕ} (hd : 4 ≤ d) {H_A : Type uA} {H_B : Type uB} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A]\n    [CompleteSpace H_A] [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B] (u : Fin d → ℝ) (δ : ℝ)\n    (S : ColadangeloCHSHNoCross.QuantumStrategy d 2 H_A H_B) =>\n  (∑ k : Fin d,\n      have e := ColadangeloCHSHNoCross.cycleEdge k;\n      have l := ⟨(↑k : ℕ) % 2, ⋯⟩;\n      (ColadangeloCHSHNoCross.pairCHSH S l e +\n          u k * (ColadangeloCHSHNoCross.stratMargA S e.1 - ColadangeloCHSHNoCross.stratMargA S e.2)) /\n        ColadangeloCHSHNoCross.tiltJ (u k)) -\n    δ * ColadangeloCHSHNoCross.crossPenalty hd S"
+    },
+    {
+      "equations": [
+        {
+          "name": "ColadangeloCHSHNoCross.scoreG.eq_1",
+          "statement": "∀ {d L : ℕ} {H_A : Type uA} {H_B : Type uB} [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : CompleteSpace H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : CompleteSpace H_B] (layers : Fin L → ColadangeloCHSHNoCross.LayerPartition d) (S : ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B), ColadangeloCHSHNoCross.scoreG layers S = ∑ l : Fin L, ((List.map (fun (e : Fin d × Fin d) => ColadangeloCHSHNoCross.pairCHSH S l e / √8) (layers l).pairs).sum + (List.map (fun (i : Fin d) => ColadangeloCHSHNoCross.singletonDiag S l i) (layers l).singletons).sum)"
+        }
+      ],
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.scoreG",
+      "type": "{d L : ℕ} →\n  {H_A : Type uA} →\n    {H_B : Type uB} →\n      [inst : NormedAddCommGroup H_A] →\n        [inst_1 : InnerProductSpace ℂ H_A] →\n          [inst_2 : CompleteSpace H_A] →\n            [inst_3 : NormedAddCommGroup H_B] →\n              [inst_4 : InnerProductSpace ℂ H_B] →\n                [inst_5 : CompleteSpace H_B] →\n                  (Fin L → ColadangeloCHSHNoCross.LayerPartition d) →\n                    ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B → ℝ",
+      "value": "fun {d L : ℕ} {H_A : Type uA} {H_B : Type uB} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [CompleteSpace H_A]\n    [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B]\n    (layers : Fin L → ColadangeloCHSHNoCross.LayerPartition d)\n    (S : ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B) =>\n  ∑ l : Fin L,\n    ((List.map (fun (e : Fin d × Fin d) => ColadangeloCHSHNoCross.pairCHSH S l e / √8) (layers l).pairs).sum +\n      (List.map (fun (i : Fin d) => ColadangeloCHSHNoCross.singletonDiag S l i) (layers l).singletons).sum)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ColadangeloCHSHNoCross.singletonDiag.eq_1",
+          "statement": "∀ {d L : ℕ} {H_A : Type uA} {H_B : Type uB} [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : CompleteSpace H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : CompleteSpace H_B] (S : ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B) (l : Fin L) (i : Fin d), ColadangeloCHSHNoCross.singletonDiag S l i = 1 / 4 * ∑ r : Fin 2, ∑ s : Fin 2, ColadangeloCHSHNoCross.stratProb S (ColadangeloCHSHNoCross.layerAliceQ l r) (ColadangeloCHSHNoCross.layerBobQ l s) i i"
+        }
+      ],
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.singletonDiag",
+      "type": "{d L : ℕ} →\n  {H_A : Type uA} →\n    {H_B : Type uB} →\n      [inst : NormedAddCommGroup H_A] →\n        [inst_1 : InnerProductSpace ℂ H_A] →\n          [inst_2 : CompleteSpace H_A] →\n            [inst_3 : NormedAddCommGroup H_B] →\n              [inst_4 : InnerProductSpace ℂ H_B] →\n                [inst_5 : CompleteSpace H_B] → ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B → Fin L → Fin d → ℝ",
+      "value": "fun {d L : ℕ} {H_A : Type uA} {H_B : Type uB} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [CompleteSpace H_A]\n    [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B]\n    (S : ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B) (l : Fin L) (i : Fin d) =>\n  1 / 4 *\n    ∑ r : Fin 2,\n      ∑ s : Fin 2,\n        ColadangeloCHSHNoCross.stratProb S (ColadangeloCHSHNoCross.layerAliceQ l r)\n          (ColadangeloCHSHNoCross.layerBobQ l s) i i"
+    },
+    {
+      "equations": [
+        {
+          "name": "ColadangeloCHSHNoCross.stratMargA.eq_1",
+          "statement": "∀ {d L : ℕ} {H_A : Type uA} {H_B : Type uB} [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : CompleteSpace H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : CompleteSpace H_B] (S : ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B) (i : Fin d), ColadangeloCHSHNoCross.stratMargA S i = ColadangeloCHSHNoCross.bornProb S.psi (S.A 0 i) 1"
+        }
+      ],
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.stratMargA",
+      "type": "{d L : ℕ} →\n  {H_A : Type uA} →\n    {H_B : Type uB} →\n      [inst : NormedAddCommGroup H_A] →\n        [inst_1 : InnerProductSpace ℂ H_A] →\n          [inst_2 : CompleteSpace H_A] →\n            [inst_3 : NormedAddCommGroup H_B] →\n              [inst_4 : InnerProductSpace ℂ H_B] →\n                [inst_5 : CompleteSpace H_B] → ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B → Fin d → ℝ",
+      "value": "fun {d L : ℕ} {H_A : Type uA} {H_B : Type uB} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [CompleteSpace H_A]\n    [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B]\n    (S : ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B) (i : Fin d) =>\n  ColadangeloCHSHNoCross.bornProb S.psi (S.A 0 i) 1"
+    },
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.stratProb",
+      "type": "{d L : ℕ} →\n  {H_A : Type uA} →\n    {H_B : Type uB} →\n      [inst : NormedAddCommGroup H_A] →\n        [inst_1 : InnerProductSpace ℂ H_A] →\n          [inst_2 : CompleteSpace H_A] →\n            [inst_3 : NormedAddCommGroup H_B] →\n              [inst_4 : InnerProductSpace ℂ H_B] →\n                [inst_5 : CompleteSpace H_B] →\n                  ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B → Fin (L + 1) → Fin (2 * L) → Fin d → Fin d → ℝ",
+      "value": "fun {d L : ℕ} {H_A : Type uA} {H_B : Type uB} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [CompleteSpace H_A]\n    [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B]\n    (S : ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B) (x : Fin (L + 1)) (y : Fin (2 * L)) (a b : Fin d) =>\n  ColadangeloCHSHNoCross.bornProb S.psi (S.A x a) (S.B y b)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ColadangeloCHSHNoCross.tensorAct.eq_1",
+          "statement": "∀ {H_A : Type uA} {H_B : Type uB} {H'_A : Type uA'} {H'_B : Type uB'} [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : CompleteSpace H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : CompleteSpace H_B] [inst_6 : NormedAddCommGroup H'_A] [inst_7 : InnerProductSpace ℂ H'_A] [inst_8 : CompleteSpace H'_A] [inst_9 : NormedAddCommGroup H'_B] [inst_10 : InnerProductSpace ℂ H'_B] [inst_11 : CompleteSpace H'_B] (A : H_A →L[ℂ] H'_A) (B : H_B →L[ℂ] H'_B) (Ψ : StrongDual ℂ H_B →L[ℂ] H_A), ColadangeloCHSHNoCross.tensorAct A B Ψ = A ∘SL Ψ ∘SL ((ContinuousLinearMap.compL ℂ H_B H'_B ℂ).flip : (H_B →L[ℂ] H'_B) → (H'_B →L[ℂ] ℂ) →L[ℂ] H_B →L[ℂ] ℂ) B"
+        }
+      ],
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.tensorAct",
+      "type": "{H_A : Type uA} →\n  {H_B : Type uB} →\n    {H'_A : Type uA'} →\n      {H'_B : Type uB'} →\n        [inst : NormedAddCommGroup H_A] →\n          [inst_1 : InnerProductSpace ℂ H_A] →\n            [CompleteSpace H_A] →\n              [inst_3 : NormedAddCommGroup H_B] →\n                [inst_4 : InnerProductSpace ℂ H_B] →\n                  [CompleteSpace H_B] →\n                    [inst_6 : NormedAddCommGroup H'_A] →\n                      [inst_7 : InnerProductSpace ℂ H'_A] →\n                        [CompleteSpace H'_A] →\n                          [inst_9 : NormedAddCommGroup H'_B] →\n                            [inst_10 : InnerProductSpace ℂ H'_B] →\n                              [CompleteSpace H'_B] →\n                                (H_A →L[ℂ] H'_A) →\n                                  (H_B →L[ℂ] H'_B) → (StrongDual ℂ H_B →L[ℂ] H_A) → StrongDual ℂ H'_B →L[ℂ] H'_A",
+      "value": "fun {H_A : Type uA} {H_B : Type uB} {H'_A : Type uA'} {H'_B : Type uB'} [NormedAddCommGroup H_A]\n    [InnerProductSpace ℂ H_A] [CompleteSpace H_A] [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B]\n    [NormedAddCommGroup H'_A] [InnerProductSpace ℂ H'_A] [CompleteSpace H'_A] [NormedAddCommGroup H'_B]\n    [InnerProductSpace ℂ H'_B] [CompleteSpace H'_B] (A : H_A →L[ℂ] H'_A) (B : H_B →L[ℂ] H'_B)\n    (Ψ : StrongDual ℂ H_B →L[ℂ] H_A) =>\n  A ∘SL Ψ ∘SL (ContinuousLinearMap.compL ℂ H_B H'_B ℂ).flip B",
+      "value_typed": "fun {H_A : Type uA} {H_B : Type uB} {H'_A : Type uA'} {H'_B : Type uB'} [NormedAddCommGroup H_A]\n    [InnerProductSpace ℂ H_A] [CompleteSpace H_A] [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B]\n    [NormedAddCommGroup H'_A] [InnerProductSpace ℂ H'_A] [CompleteSpace H'_A] [NormedAddCommGroup H'_B]\n    [InnerProductSpace ℂ H'_B] [CompleteSpace H'_B] (A : H_A →L[ℂ] H'_A) (B : H_B →L[ℂ] H'_B)\n    (Ψ : StrongDual ℂ H_B →L[ℂ] H_A) =>\n  A ∘SL Ψ ∘SL ((ContinuousLinearMap.compL ℂ H_B H'_B ℂ).flip : (H_B →L[ℂ] H'_B) → (H'_B →L[ℂ] ℂ) →L[ℂ] H_B →L[ℂ] ℂ) B"
+    },
+    {
+      "kind": "def",
+      "name": "ColadangeloCHSHNoCross.tiltJ",
+      "type": "ℝ → ℝ",
+      "value": "fun (u : ℝ) => √(8 + 2 * u ^ 2)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ColadangeloCHSHNoCross.IsHilbertSchmidt",
+      "details": [
+        "Exists.choose"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.alternatingCoeff",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.alternatingCoeff",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.alternatingCoeff",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.chosenHilbertBasis",
+      "details": [
+        "Exists.choose"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.cycleEdge",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.evenTwoLayers",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.evenTwoLayers",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.extractionError",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.hsInner",
+      "details": [
+        "Exists.choose",
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.hsNormSq",
+      "details": [
+        "Exists.choose",
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.maxEntCoeff",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.maxEntCoeff",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.objW",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.objW",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.paperLayers",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.paperLayers",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.paperLayers",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.printedT",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.printedU",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.printedU",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.scoreF",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.scoreF",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.scoreG",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.scoreG",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.singletonDiag",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem1_max_and_robust_selftesting",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem2_optimal_scaling_rate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem2_optimal_scaling_rate",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem3_maximizing_correlation_nonuniqueness",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem4_common_tilt_and_alternating_refutation",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem4_common_tilt_and_alternating_refutation",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem5_arbitrary_tilt_robust_selftesting_and_uniqueness",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem5_arbitrary_tilt_robust_selftesting_and_uniqueness",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.tiltJ",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ColadangeloCHSHNoCross.theorem1_max_and_robust_selftesting",
+      "statement": "∀ {d L : ℕ}, 2 ≤ d → 1 ≤ L → ∀ (layers : Fin L → ColadangeloCHSHNoCross.LayerPartition d), (∀ (l : Fin L), ColadangeloCHSHNoCross.IsValidLayerPartition (layers l)) → (∀ (H_A : Type uA) (H_B : Type uB) [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : CompleteSpace H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : CompleteSpace H_B] (S : ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B), ColadangeloCHSHNoCross.scoreG layers S ≤ ↑L) ∧ (∃ (H_A : Type) (H_B : Type) (x : NormedAddCommGroup H_A) (x_1 : InnerProductSpace ℂ H_A) (x_2 : CompleteSpace H_A) (x_3 : NormedAddCommGroup H_B) (x_4 : InnerProductSpace ℂ H_B) (x_5 : CompleteSpace H_B) (S : ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B), ColadangeloCHSHNoCross.scoreG layers S = ↑L) ∧ (ColadangeloCHSHNoCross.IsConnectedLayerGraph layers → ∀ (H_A : Type uA) (H_B : Type uB) [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : CompleteSpace H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : CompleteSpace H_B] (S : ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B) (ε : ℝ), 0 ≤ ε → ↑L - ε ≤ ColadangeloCHSHNoCross.scoreG layers S → ∃ (H'_A : Type uA) (H'_B : Type uB) (x : NormedAddCommGroup H'_A) (x_1 : InnerProductSpace ℂ H'_A) (x_2 : CompleteSpace H'_A) (x_3 : NormedAddCommGroup H'_B) (x_4 : InnerProductSpace ℂ H'_B) (x_5 : CompleteSpace H'_B) (V_A : H_A →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_A) (V_B : H_B →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_B) (ξ : StrongDual ℂ H'_B →L[ℂ] H'_A), ColadangeloCHSHNoCross.IsUnitBipartiteState ξ ∧ ColadangeloCHSHNoCross.extractionError (ColadangeloCHSHNoCross.maxEntCoeff d) S.psi V_A V_B ξ ≤ 24 * ↑d * √ε) ∧ (¬ColadangeloCHSHNoCross.IsConnectedLayerGraph layers → ∃ (H_A : Type) (H_B : Type) (x : NormedAddCommGroup H_A) (x_1 : InnerProductSpace ℂ H_A) (x_2 : CompleteSpace H_A) (x_3 : NormedAddCommGroup H_B) (x_4 : InnerProductSpace ℂ H_B) (x_5 : CompleteSpace H_B) (S : ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B), ColadangeloCHSHNoCross.scoreG layers S = ↑L ∧ ∀ (H'_A : Type uA') (H'_B : Type uB') [inst : NormedAddCommGroup H'_A] [inst_1 : InnerProductSpace ℂ H'_A] [inst_2 : CompleteSpace H'_A] [inst_3 : NormedAddCommGroup H'_B] [inst_4 : InnerProductSpace ℂ H'_B] [inst_5 : CompleteSpace H'_B] (V_A : H_A →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_A) (V_B : H_B →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_B) (ξ : StrongDual ℂ H'_B →L[ℂ] H'_A), ColadangeloCHSHNoCross.IsUnitBipartiteState ξ → ColadangeloCHSHNoCross.extractionError (ColadangeloCHSHNoCross.maxEntCoeff d) S.psi V_A V_B ξ ≠ 0)",
+      "statement_sha256": "98e025a33e228e594d16dc9e7a10cdf408457d340f23cb140e7cdf720e073607",
+      "statement_typed": "∀ {d L : ℕ}, 2 ≤ d → 1 ≤ L → ∀ (layers : Fin L → ColadangeloCHSHNoCross.LayerPartition d), (∀ (l : Fin L), ColadangeloCHSHNoCross.IsValidLayerPartition (layers l)) → (∀ (H_A : Type uA) (H_B : Type uB) [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : CompleteSpace H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : CompleteSpace H_B] (S : ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B), ColadangeloCHSHNoCross.scoreG layers S ≤ (↑L : ℝ)) ∧ (∃ (H_A : Type) (H_B : Type) (x : NormedAddCommGroup H_A) (x_1 : InnerProductSpace ℂ H_A) (x_2 : CompleteSpace H_A) (x_3 : NormedAddCommGroup H_B) (x_4 : InnerProductSpace ℂ H_B) (x_5 : CompleteSpace H_B) (S : ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B), ColadangeloCHSHNoCross.scoreG layers S = (↑L : ℝ)) ∧ (ColadangeloCHSHNoCross.IsConnectedLayerGraph layers → ∀ (H_A : Type uA) (H_B : Type uB) [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : CompleteSpace H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : CompleteSpace H_B] (S : ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B) (ε : ℝ), 0 ≤ ε → (↑L : ℝ) - ε ≤ ColadangeloCHSHNoCross.scoreG layers S → ∃ (H'_A : Type uA) (H'_B : Type uB) (x : NormedAddCommGroup H'_A) (x_1 : InnerProductSpace ℂ H'_A) (x_2 : CompleteSpace H'_A) (x_3 : NormedAddCommGroup H'_B) (x_4 : InnerProductSpace ℂ H'_B) (x_5 : CompleteSpace H'_B) (V_A : H_A →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_A) (V_B : H_B →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_B) (ξ : StrongDual ℂ H'_B →L[ℂ] H'_A), ColadangeloCHSHNoCross.IsUnitBipartiteState ξ ∧ ColadangeloCHSHNoCross.extractionError (ColadangeloCHSHNoCross.maxEntCoeff d) S.psi V_A V_B ξ ≤ 24 * (↑d : ℝ) * √ε) ∧ (¬ColadangeloCHSHNoCross.IsConnectedLayerGraph layers → ∃ (H_A : Type) (H_B : Type) (x : NormedAddCommGroup H_A) (x_1 : InnerProductSpace ℂ H_A) (x_2 : CompleteSpace H_A) (x_3 : NormedAddCommGroup H_B) (x_4 : InnerProductSpace ℂ H_B) (x_5 : CompleteSpace H_B) (S : ColadangeloCHSHNoCross.QuantumStrategy d L H_A H_B), ColadangeloCHSHNoCross.scoreG layers S = (↑L : ℝ) ∧ ∀ (H'_A : Type uA') (H'_B : Type uB') [inst : NormedAddCommGroup H'_A] [inst_1 : InnerProductSpace ℂ H'_A] [inst_2 : CompleteSpace H'_A] [inst_3 : NormedAddCommGroup H'_B] [inst_4 : InnerProductSpace ℂ H'_B] [inst_5 : CompleteSpace H'_B] (V_A : H_A →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_A) (V_B : H_B →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_B) (ξ : StrongDual ℂ H'_B →L[ℂ] H'_A), ColadangeloCHSHNoCross.IsUnitBipartiteState ξ → ColadangeloCHSHNoCross.extractionError (ColadangeloCHSHNoCross.maxEntCoeff d) S.psi V_A V_B ξ ≠ 0)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ColadangeloCHSHNoCross.theorem2_optimal_scaling_rate",
+      "statement": "∀ (d : ℕ) (hd : 3 ≤ d) (ε₀ : ℝ), 0 < ε₀ → ∃ (H_A : Type) (H_B : Type) (x : NormedAddCommGroup H_A) (x_1 : InnerProductSpace ℂ H_A) (x_2 : CompleteSpace H_A) (x_3 : NormedAddCommGroup H_B) (x_4 : InnerProductSpace ℂ H_B) (x_5 : CompleteSpace H_B) (S : ColadangeloCHSHNoCross.QuantumStrategy d (ColadangeloCHSHNoCross.paperLayerCount d) H_A H_B) (ε : ℝ), 0 < ε ∧ ε < ε₀ ∧ ColadangeloCHSHNoCross.scoreG (ColadangeloCHSHNoCross.paperLayers d ⋯) S = ↑(ColadangeloCHSHNoCross.paperLayerCount d) - ε ∧ ∀ (H'_A : Type uA') (H'_B : Type uB') [inst : NormedAddCommGroup H'_A] [inst_1 : InnerProductSpace ℂ H'_A] [inst_2 : CompleteSpace H'_A] [inst_3 : NormedAddCommGroup H'_B] [inst_4 : InnerProductSpace ℂ H'_B] [inst_5 : CompleteSpace H'_B] (V_A : H_A →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_A) (V_B : H_B →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_B) (ξ : StrongDual ℂ H'_B →L[ℂ] H'_A), ColadangeloCHSHNoCross.IsUnitBipartiteState ξ → ↑d * √ε / (2 * √2 * Real.pi) ≤ ColadangeloCHSHNoCross.extractionError (ColadangeloCHSHNoCross.maxEntCoeff d) S.psi V_A V_B ξ",
+      "statement_sha256": "4745b70a3ca9cc31d3abbf0f8796c1b600537cbbff1e5bfdd774fea059226c2c",
+      "statement_typed": "∀ (d : ℕ) (hd : 3 ≤ d) (ε₀ : ℝ), 0 < ε₀ → ∃ (H_A : Type) (H_B : Type) (x : NormedAddCommGroup H_A) (x_1 : InnerProductSpace ℂ H_A) (x_2 : CompleteSpace H_A) (x_3 : NormedAddCommGroup H_B) (x_4 : InnerProductSpace ℂ H_B) (x_5 : CompleteSpace H_B) (S : ColadangeloCHSHNoCross.QuantumStrategy d (ColadangeloCHSHNoCross.paperLayerCount d) H_A H_B) (ε : ℝ), 0 < ε ∧ ε < ε₀ ∧ ColadangeloCHSHNoCross.scoreG (ColadangeloCHSHNoCross.paperLayers d ⋯) S = (↑(ColadangeloCHSHNoCross.paperLayerCount d) : ℝ) - ε ∧ ∀ (H'_A : Type uA') (H'_B : Type uB') [inst : NormedAddCommGroup H'_A] [inst_1 : InnerProductSpace ℂ H'_A] [inst_2 : CompleteSpace H'_A] [inst_3 : NormedAddCommGroup H'_B] [inst_4 : InnerProductSpace ℂ H'_B] [inst_5 : CompleteSpace H'_B] (V_A : H_A →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_A) (V_B : H_B →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_B) (ξ : StrongDual ℂ H'_B →L[ℂ] H'_A), ColadangeloCHSHNoCross.IsUnitBipartiteState ξ → (↑d : ℝ) * √ε / (2 * √2 * Real.pi) ≤ ColadangeloCHSHNoCross.extractionError (ColadangeloCHSHNoCross.maxEntCoeff d) S.psi V_A V_B ξ"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ColadangeloCHSHNoCross.theorem3_maximizing_correlation_nonuniqueness",
+      "statement": "∀ (d : ℕ) (hd : 4 ≤ d), ∃ (H_A1 : Type) (H_B1 : Type) (x : NormedAddCommGroup H_A1) (x_1 : InnerProductSpace ℂ H_A1) (x_2 : CompleteSpace H_A1) (x_3 : NormedAddCommGroup H_B1) (x_4 : InnerProductSpace ℂ H_B1) (x_5 : CompleteSpace H_B1) (S₁ : ColadangeloCHSHNoCross.QuantumStrategy d (ColadangeloCHSHNoCross.paperLayerCount d) H_A1 H_B1) (H_A2 : Type) (H_B2 : Type) (x_6 : NormedAddCommGroup H_A2) (x_7 : InnerProductSpace ℂ H_A2) (x_8 : CompleteSpace H_A2) (x_9 : NormedAddCommGroup H_B2) (x_10 : InnerProductSpace ℂ H_B2) (x_11 : CompleteSpace H_B2) (S₂ : ColadangeloCHSHNoCross.QuantumStrategy d (ColadangeloCHSHNoCross.paperLayerCount d) H_A2 H_B2), ColadangeloCHSHNoCross.scoreG (ColadangeloCHSHNoCross.paperLayers d ⋯) S₁ = 2 ∧ ColadangeloCHSHNoCross.scoreG (ColadangeloCHSHNoCross.paperLayers d ⋯) S₂ = 2 ∧ ColadangeloCHSHNoCross.diffBlockProb (ColadangeloCHSHNoCross.paperLayers d ⋯) S₁ ⟨0, ⋯⟩ 0 0 = 0 ∧ ColadangeloCHSHNoCross.diffBlockProb (ColadangeloCHSHNoCross.paperLayers d ⋯) S₂ ⟨0, ⋯⟩ 0 0 = 1 / ↑d",
+      "statement_sha256": "b325eb2b04797d2a87a3df5cde0a2321197643569d6bd2b769ff81bdc34d74c6",
+      "statement_typed": "∀ (d : ℕ) (hd : 4 ≤ d), ∃ (H_A1 : Type) (H_B1 : Type) (x : NormedAddCommGroup H_A1) (x_1 : InnerProductSpace ℂ H_A1) (x_2 : CompleteSpace H_A1) (x_3 : NormedAddCommGroup H_B1) (x_4 : InnerProductSpace ℂ H_B1) (x_5 : CompleteSpace H_B1) (S₁ : ColadangeloCHSHNoCross.QuantumStrategy d (ColadangeloCHSHNoCross.paperLayerCount d) H_A1 H_B1) (H_A2 : Type) (H_B2 : Type) (x_6 : NormedAddCommGroup H_A2) (x_7 : InnerProductSpace ℂ H_A2) (x_8 : CompleteSpace H_A2) (x_9 : NormedAddCommGroup H_B2) (x_10 : InnerProductSpace ℂ H_B2) (x_11 : CompleteSpace H_B2) (S₂ : ColadangeloCHSHNoCross.QuantumStrategy d (ColadangeloCHSHNoCross.paperLayerCount d) H_A2 H_B2), ColadangeloCHSHNoCross.scoreG (ColadangeloCHSHNoCross.paperLayers d ⋯) S₁ = 2 ∧ ColadangeloCHSHNoCross.scoreG (ColadangeloCHSHNoCross.paperLayers d ⋯) S₂ = 2 ∧ ColadangeloCHSHNoCross.diffBlockProb (ColadangeloCHSHNoCross.paperLayers d ⋯) S₁ ⟨0, ⋯⟩ 0 0 = 0 ∧ ColadangeloCHSHNoCross.diffBlockProb (ColadangeloCHSHNoCross.paperLayers d ⋯) S₂ ⟨0, ⋯⟩ 0 0 = 1 / (↑d : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ColadangeloCHSHNoCross.theorem4_common_tilt_and_alternating_refutation",
+      "statement": "∀ (d : ℕ), Even d → ∀ (hd : 4 ≤ d), (∀ (c : Fin d → ℝ), (∀ (i : Fin d), 0 < c i) → ∑ i : Fin d, c i ^ 2 = 1 → ∀ (k : Fin d), |ColadangeloCHSHNoCross.printedU c k| < 2 ∧ Real.sin (2 * Real.arctan (c (ColadangeloCHSHNoCross.cycleEdge k).2 / c (ColadangeloCHSHNoCross.cycleEdge k).1)) = √((4 - ColadangeloCHSHNoCross.printedU c k ^ 2) / (4 + ColadangeloCHSHNoCross.printedU c k ^ 2))) ∧ (∀ (u δ : ℝ), |u| < 2 → 0 ≤ δ → (∀ (H_A : Type uA) (H_B : Type uB) [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : CompleteSpace H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : CompleteSpace H_B] (S : ColadangeloCHSHNoCross.QuantumStrategy d 2 H_A H_B), ColadangeloCHSHNoCross.scoreF hd (fun (x : Fin d) => u) δ S ≤ 2 * √8 / ColadangeloCHSHNoCross.tiltJ u) ∧ (∃ (H_A : Type) (H_B : Type) (x : NormedAddCommGroup H_A) (x_1 : InnerProductSpace ℂ H_A) (x_2 : CompleteSpace H_A) (x_3 : NormedAddCommGroup H_B) (x_4 : InnerProductSpace ℂ H_B) (x_5 : CompleteSpace H_B) (S : ColadangeloCHSHNoCross.QuantumStrategy d 2 H_A H_B), ColadangeloCHSHNoCross.scoreF hd (fun (x : Fin d) => u) δ S = 2 * √8 / ColadangeloCHSHNoCross.tiltJ u) ∧ ∀ (H_A : Type uA) (H_B : Type uB) [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : CompleteSpace H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : CompleteSpace H_B] (S : ColadangeloCHSHNoCross.QuantumStrategy d 2 H_A H_B) (ε : ℝ), 0 ≤ ε → 2 * √8 / ColadangeloCHSHNoCross.tiltJ u - ε ≤ ColadangeloCHSHNoCross.scoreF hd (fun (x : Fin d) => u) δ S → ∃ (H'_A : Type uA) (H'_B : Type uB) (x : NormedAddCommGroup H'_A) (x_1 : InnerProductSpace ℂ H'_A) (x_2 : CompleteSpace H'_A) (x_3 : NormedAddCommGroup H'_B) (x_4 : InnerProductSpace ℂ H'_B) (x_5 : CompleteSpace H'_B) (V_A : H_A →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_A) (V_B : H_B →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_B) (ξ : StrongDual ℂ H'_B →L[ℂ] H'_A), ColadangeloCHSHNoCross.IsUnitBipartiteState ξ ∧ ColadangeloCHSHNoCross.extractionError (ColadangeloCHSHNoCross.maxEntCoeff d) S.psi V_A V_B ξ ≤ 24 * ↑d * √(ColadangeloCHSHNoCross.tiltJ u * ε / √8)) ∧ ∀ (r δ : ℝ), 0 < r → r < 1 → 0 ≤ δ → ∃ (u₀ : ℝ), |u₀| < 2 ∧ (∀ (k : Fin d), ColadangeloCHSHNoCross.printedU (ColadangeloCHSHNoCross.alternatingCoeff d r) k = u₀) ∧ ∃ (H_A : Type) (H_B : Type) (x : NormedAddCommGroup H_A) (x_1 : InnerProductSpace ℂ H_A) (x_2 : CompleteSpace H_A) (x_3 : NormedAddCommGroup H_B) (x_4 : InnerProductSpace ℂ H_B) (x_5 : CompleteSpace H_B) (S : ColadangeloCHSHNoCross.QuantumStrategy d 2 H_A H_B), ColadangeloCHSHNoCross.scoreF hd (ColadangeloCHSHNoCross.printedU (ColadangeloCHSHNoCross.alternatingCoeff d r)) δ S = 2 * √8 / ColadangeloCHSHNoCross.tiltJ u₀ ∧ ∀ (H'_A : Type uA') (H'_B : Type uB') [inst : NormedAddCommGroup H'_A] [inst_1 : InnerProductSpace ℂ H'_A] [inst_2 : CompleteSpace H'_A] [inst_3 : NormedAddCommGroup H'_B] [inst_4 : InnerProductSpace ℂ H'_B] [inst_5 : CompleteSpace H'_B] (V_A : H_A →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_A) (V_B : H_B →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_B) (ξ : StrongDual ℂ H'_B →L[ℂ] H'_A), ColadangeloCHSHNoCross.IsUnitBipartiteState ξ → ColadangeloCHSHNoCross.extractionError (ColadangeloCHSHNoCross.alternatingCoeff d r) S.psi V_A V_B ξ ≠ 0",
+      "statement_sha256": "a38312508d6a0ae147ae3f5d7319c6dec1117941d6afd1ecb211236cb5de5296",
+      "statement_typed": "∀ (d : ℕ), Even d → ∀ (hd : 4 ≤ d), (∀ (c : Fin d → ℝ), (∀ (i : Fin d), 0 < c i) → ∑ i : Fin d, c i ^ 2 = 1 → ∀ (k : Fin d), |ColadangeloCHSHNoCross.printedU c k| < 2 ∧ Real.sin (2 * Real.arctan (c (ColadangeloCHSHNoCross.cycleEdge k).2 / c (ColadangeloCHSHNoCross.cycleEdge k).1)) = √((4 - ColadangeloCHSHNoCross.printedU c k ^ 2) / (4 + ColadangeloCHSHNoCross.printedU c k ^ 2))) ∧ (∀ (u δ : ℝ), |u| < 2 → 0 ≤ δ → (∀ (H_A : Type uA) (H_B : Type uB) [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : CompleteSpace H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : CompleteSpace H_B] (S : ColadangeloCHSHNoCross.QuantumStrategy d 2 H_A H_B), ColadangeloCHSHNoCross.scoreF hd (fun (x : Fin d) => u) δ S ≤ 2 * √8 / ColadangeloCHSHNoCross.tiltJ u) ∧ (∃ (H_A : Type) (H_B : Type) (x : NormedAddCommGroup H_A) (x_1 : InnerProductSpace ℂ H_A) (x_2 : CompleteSpace H_A) (x_3 : NormedAddCommGroup H_B) (x_4 : InnerProductSpace ℂ H_B) (x_5 : CompleteSpace H_B) (S : ColadangeloCHSHNoCross.QuantumStrategy d 2 H_A H_B), ColadangeloCHSHNoCross.scoreF hd (fun (x : Fin d) => u) δ S = 2 * √8 / ColadangeloCHSHNoCross.tiltJ u) ∧ ∀ (H_A : Type uA) (H_B : Type uB) [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : CompleteSpace H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : CompleteSpace H_B] (S : ColadangeloCHSHNoCross.QuantumStrategy d 2 H_A H_B) (ε : ℝ), 0 ≤ ε → 2 * √8 / ColadangeloCHSHNoCross.tiltJ u - ε ≤ ColadangeloCHSHNoCross.scoreF hd (fun (x : Fin d) => u) δ S → ∃ (H'_A : Type uA) (H'_B : Type uB) (x : NormedAddCommGroup H'_A) (x_1 : InnerProductSpace ℂ H'_A) (x_2 : CompleteSpace H'_A) (x_3 : NormedAddCommGroup H'_B) (x_4 : InnerProductSpace ℂ H'_B) (x_5 : CompleteSpace H'_B) (V_A : H_A →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_A) (V_B : H_B →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_B) (ξ : StrongDual ℂ H'_B →L[ℂ] H'_A), ColadangeloCHSHNoCross.IsUnitBipartiteState ξ ∧ ColadangeloCHSHNoCross.extractionError (ColadangeloCHSHNoCross.maxEntCoeff d) S.psi V_A V_B ξ ≤ 24 * (↑d : ℝ) * √(ColadangeloCHSHNoCross.tiltJ u * ε / √8)) ∧ ∀ (r δ : ℝ), 0 < r → r < 1 → 0 ≤ δ → ∃ (u₀ : ℝ), |u₀| < 2 ∧ (∀ (k : Fin d), ColadangeloCHSHNoCross.printedU (ColadangeloCHSHNoCross.alternatingCoeff d r) k = u₀) ∧ ∃ (H_A : Type) (H_B : Type) (x : NormedAddCommGroup H_A) (x_1 : InnerProductSpace ℂ H_A) (x_2 : CompleteSpace H_A) (x_3 : NormedAddCommGroup H_B) (x_4 : InnerProductSpace ℂ H_B) (x_5 : CompleteSpace H_B) (S : ColadangeloCHSHNoCross.QuantumStrategy d 2 H_A H_B), ColadangeloCHSHNoCross.scoreF hd (ColadangeloCHSHNoCross.printedU (ColadangeloCHSHNoCross.alternatingCoeff d r)) δ S = 2 * √8 / ColadangeloCHSHNoCross.tiltJ u₀ ∧ ∀ (H'_A : Type uA') (H'_B : Type uB') [inst : NormedAddCommGroup H'_A] [inst_1 : InnerProductSpace ℂ H'_A] [inst_2 : CompleteSpace H'_A] [inst_3 : NormedAddCommGroup H'_B] [inst_4 : InnerProductSpace ℂ H'_B] [inst_5 : CompleteSpace H'_B] (V_A : H_A →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_A) (V_B : H_B →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_B) (ξ : StrongDual ℂ H'_B →L[ℂ] H'_A), ColadangeloCHSHNoCross.IsUnitBipartiteState ξ → ColadangeloCHSHNoCross.extractionError (ColadangeloCHSHNoCross.alternatingCoeff d r) S.psi V_A V_B ξ ≠ 0"
+    },
+    {
+      "name": "ColadangeloCHSHNoCross.theorem5_arbitrary_tilt_robust_selftesting_and_uniqueness",
+      "statement": "∀ (d : ℕ), Even d → ∀ (hd : 4 ≤ d) (u : Fin d → ℝ), (∀ (k : Fin d), |u k| < 2) → ∃ (zStar : Fin d → ℝ) (K : ℝ) (pStar : Fin 3 → Fin 4 → Fin d → Fin d → ℝ), ColadangeloCHSHNoCross.IsProbSimplex zStar ∧ (∀ (i : Fin d), 0 < zStar i) ∧ (∀ (z : Fin d → ℝ), ColadangeloCHSHNoCross.IsProbSimplex z → ColadangeloCHSHNoCross.objW u z ≤ ColadangeloCHSHNoCross.objW u zStar) ∧ (∀ (z : Fin d → ℝ), ColadangeloCHSHNoCross.IsProbSimplex z → ColadangeloCHSHNoCross.objW u z = ColadangeloCHSHNoCross.objW u zStar → z = zStar) ∧ ColadangeloCHSHNoCross.objW u zStar ≤ 2 ∧ (ColadangeloCHSHNoCross.objW u zStar = 2 ↔ ∏ k : Fin d, (1 - 2 * u k / ColadangeloCHSHNoCross.tiltJ (u k)) / (1 + 2 * u k / ColadangeloCHSHNoCross.tiltJ (u k)) = 1) ∧ (∀ (c : Fin d → ℝ), (∀ (i : Fin d), 0 < c i) → ∑ i : Fin d, c i ^ 2 = 1 → (∃ (i : Fin d) (j : Fin d), c i ≠ c j) → u = ColadangeloCHSHNoCross.printedU c → ColadangeloCHSHNoCross.objW u zStar < 2) ∧ 0 < K ∧ ∀ (δ : ℝ), 1 / 2 ≤ δ → (∀ (H_A : Type uA) (H_B : Type uB) [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : CompleteSpace H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : CompleteSpace H_B] (S : ColadangeloCHSHNoCross.QuantumStrategy d 2 H_A H_B), ColadangeloCHSHNoCross.scoreF hd u δ S ≤ ColadangeloCHSHNoCross.objW u zStar) ∧ (∃ (H_A : Type) (H_B : Type) (x : NormedAddCommGroup H_A) (x_1 : InnerProductSpace ℂ H_A) (x_2 : CompleteSpace H_A) (x_3 : NormedAddCommGroup H_B) (x_4 : InnerProductSpace ℂ H_B) (x_5 : CompleteSpace H_B) (S : ColadangeloCHSHNoCross.QuantumStrategy d 2 H_A H_B), ColadangeloCHSHNoCross.scoreF hd u δ S = ColadangeloCHSHNoCross.objW u zStar) ∧ (∀ (H_A : Type uA) (H_B : Type uB) [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : CompleteSpace H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : CompleteSpace H_B] (S : ColadangeloCHSHNoCross.QuantumStrategy d 2 H_A H_B), ColadangeloCHSHNoCross.scoreF hd u δ S = ColadangeloCHSHNoCross.objW u zStar → ColadangeloCHSHNoCross.crossPenalty hd S = 0 ∧ (∀ (i : Fin d), ColadangeloCHSHNoCross.stratMargA S i = zStar i) ∧ ∀ (x : Fin (2 + 1)) (y : Fin (2 * 2)) (a b : Fin d), ColadangeloCHSHNoCross.stratProb S x y a b = pStar x y a b) ∧ ∀ (H_A : Type uA) (H_B : Type uB) [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : CompleteSpace H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : CompleteSpace H_B] (S : ColadangeloCHSHNoCross.QuantumStrategy d 2 H_A H_B), ∃ (H'_A : Type uA) (H'_B : Type uB) (x : NormedAddCommGroup H'_A) (x_1 : InnerProductSpace ℂ H'_A) (x_2 : CompleteSpace H'_A) (x_3 : NormedAddCommGroup H'_B) (x_4 : InnerProductSpace ℂ H'_B) (x_5 : CompleteSpace H'_B) (V_A : H_A →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_A) (V_B : H_B →ₗᵢ[ℂ] PiLp 2 fun (x : Fin d) => H'_B) (ξ : StrongDual ℂ H'_B →L[ℂ] H'_A), ColadangeloCHSHNoCross.IsUnitBipartiteState ξ ∧ ColadangeloCHSHNoCross.extractionError (fun (i : Fin d) => √(zStar i)) S.psi V_A V_B ξ ≤ K * √(ColadangeloCHSHNoCross.objW u zStar - ColadangeloCHSHNoCross.scoreF hd u δ S)",
+      "statement_sha256": "3bd9f8ece83c9709b455521ec6a669fcdf5cde19f46be34822a2ed950954b299"
+    }
+  ]
+}

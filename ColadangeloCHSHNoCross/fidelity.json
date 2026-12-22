@@ -1,0 +1,725 @@
+{
+  "schema_version": 2,
+  "target": "ColadangeloCHSHNoCross",
+  "discipline": "physics",
+  "sources_sha256": "e2207c6dd64c1f74db16c311ee34369d613e9125c2578a19d95f5b218ce0e096",
+  "spec_sha256": "8a6eae1c333a2507c6dd2157747d100427c5215d3b65dbf36e72f5608e086f22",
+  "scope": {
+    "axiom_reports": 359,
+    "specification_definitions": 45,
+    "compared_theorems": 5,
+    "supporting": 354,
+    "note": "Verify.lean queries 359 distinct declarations, comprising the five compared results and 354 supporting results. Some helpers, including section8_table_unique, enter through those proofs without a standalone #print axioms query. The 45 specification definition comparisons, 38 domain checks and 343 entries on the trusted definition surface count different sets. Only the five numbered ledger claims enter the claim count. C2 counts the stated small-deficit lower bound and C4 the forward printed identity."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "id": "C1",
+      "informal_statement": "For any local dimension `d >= 2`, any finite number `L >= 1` of layers partitioning `V = {0, ..., d - 1}` into ordered pairs and singletons, the quantum maximum of `G = sum_e H_e / sqrt(8) + sum_{singletons i} D_i` is `L`. It self-tests the maximally entangled state `Phi_d = d^(-1/2) sum_i |ii>` if and only if the undirected pair graph on `V` is connected. For a connected graph, every quantum strategy on arbitrary complex Hilbert spaces with `G >= L - epsilon` (`epsilon >= 0`) admits local isometries and an auxiliary unit state achieving extraction error at most `24 * d * sqrt(epsilon)`.",
+      "lean_theorem": "ColadangeloCHSHNoCross.theorem1_max_and_robust_selftesting",
+      "lean_statement_sha256": "98e025a33e228e594d16dc9e7a10cdf408457d340f23cb140e7cdf720e073607",
+      "fidelity": "exact",
+      "is_main": true,
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ColadangeloCHSHNoCross.Sanity.sanity_witness_theorem1"
+    },
+    {
+      "claim_id": "C2",
+      "id": "C2",
+      "informal_statement": "For the paper's layers (`L = 1 + 1_{d > 2}`, pairs `(2m + l, (2m + l + 1) mod d)` for `0 <= m < floor(d/2)`), the `d * sqrt(epsilon)` rate is optimal up to absolute factors: for every `d >= 3` and arbitrarily small positive deficit `epsilon = L - G > 0`, there exists a quantum strategy for which every local isometric extraction of `Phi_d` into arbitrary auxiliary Hilbert spaces has extraction error at least `d * sqrt(epsilon) / (2 * sqrt(2) * pi)`.",
+      "lean_theorem": "ColadangeloCHSHNoCross.theorem2_optimal_scaling_rate",
+      "lean_statement_sha256": "4745b70a3ca9cc31d3abbf0f8796c1b600537cbbff1e5bfdd774fea059226c2c",
+      "fidelity": "exact",
+      "is_main": true,
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ColadangeloCHSHNoCross.Sanity.sanity_witness_theorem2"
+    },
+    {
+      "claim_id": "C3",
+      "id": "C3",
+      "informal_statement": "For the paper's layers and every `d >= 4`, there exist two quantum strategies attaining the maximum score `G = 2` with different probabilities that the answers belong to different layer-0 blocks at question pair `(x, y) = (0, 0)`, namely `0` and `1 / d` respectively.",
+      "lean_theorem": "ColadangeloCHSHNoCross.theorem3_maximizing_correlation_nonuniqueness",
+      "lean_statement_sha256": "b325eb2b04797d2a87a3df5cde0a2321197643569d6bd2b769ff81bdc34d74c6",
+      "fidelity": "exact",
+      "is_main": true,
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ColadangeloCHSHNoCross.Sanity.sanity_witness_theorem3"
+    },
+    {
+      "claim_id": "C4",
+      "id": "C4",
+      "informal_statement": "For even `d >= 4` on the paper's two layers: for any printed positive amplitudes `c` (`sum c_i^2 = 1`), the printed nonnegative tilt `u_e = 2 |t_e| / sqrt(2 - t_e^2)` satisfies `|u_e| < 2` and `sin(2 arctan(c_j / c_i)) = sqrt((4 - u_e^2) / (4 + u_e^2))`. For any common tilt `u_e = u` (`|u| < 2`) and penalty `delta >= 0`, the quantum maximum of `F` is `2 * sqrt(8) / J(u)` (where `J(u) = sqrt(8 + 2 u^2)`), and deficit `epsilon >= 0` permits extraction of `Phi_d` with error at most `24 * d * sqrt(J(u) * epsilon / sqrt(8))`. In particular, for alternating printed coefficients proportional to `(1, r, 1, r, ..., 1, r)` with `0 < r < 1`, the tilts are constant and the actual quantum maximum fails to self-test the specified unequal-coefficient state for every `delta >= 0` (including zero penalty).",
+      "lean_theorem": "ColadangeloCHSHNoCross.theorem4_common_tilt_and_alternating_refutation",
+      "lean_statement_sha256": "a38312508d6a0ae147ae3f5d7319c6dec1117941d6afd1ecb211236cb5de5296",
+      "fidelity": "exact",
+      "is_main": true,
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ColadangeloCHSHNoCross.Sanity.sanity_witness_theorem4"
+    },
+    {
+      "claim_id": "C5",
+      "id": "C5",
+      "informal_statement": "For every even `d >= 4` and every tilt list `u` on the even cycle with `|u_e| < 2`: the simplex objective `W(z) = sum_{e=(i,j)} (2 * sqrt((z_i + z_j)^2 + 4 * z_i * z_j) + u_e * (z_i - z_j)) / J(u_e)` admits a unique maximizer `z*` on the probability simplex, which is strictly positive; its maximum `M = W(z*)` satisfies `M <= 2`, with `M = 2` if and only if `prod_e (1 - b_e) / (1 + b_e) = 1` where `b_e = 2 * u_e / J(u_e)` (so `M < 2` for every nonuniform printed coefficient vector `c`). For every `delta >= 1/2`, the true quantum maximum of `F` is `M`, the full `3 x 4` maximizing correlation table is unique, every quantum maximizer has `C = 0` and `p_i = z*_i`, and there exists a finite constant `K(d, u) > 0` independent of the strategy and of `delta >= 1/2` such that every strategy admits local isometric extraction of `sum_i sqrt(z*_i) |ii>` with extraction error at most `K(d, u) * sqrt(M - F)`.",
+      "lean_theorem": "ColadangeloCHSHNoCross.theorem5_arbitrary_tilt_robust_selftesting_and_uniqueness",
+      "lean_statement_sha256": "3bd9f8ece83c9709b455521ec6a669fcdf5cde19f46be34822a2ed950954b299",
+      "fidelity": "exact",
+      "is_main": true,
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ColadangeloCHSHNoCross.Sanity.sanity_witness_theorem5"
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "ColadangeloCHSHNoCross.QuantumStrategy",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, bipartite strategy and the Born rule. See also Coladangelo, Phys. Rev. A 98, 052115 (2018), quantum correlations.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "One unit vector and local projective measurements give L+1 Alice and 2L Bob questions. The spaces may be infinite dimensional. At d=2 the paper uses only one active layer, so unused questions can be filled by repeating measurements without affecting the state or score."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.IsPVM",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, bipartite strategy and the Born rule. See also Coladangelo, Phys. Rev. A 98, 052115 (2018), quantum correlations.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each question has d self-adjoint idempotents with pairwise zero products and sum I. Zero projections are permitted."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.IsUnitBipartiteState",
+      "discipline": "physics",
+      "canonical_reference": "Reed and Simon, Methods of Modern Mathematical Physics I, Hilbert space tensor products and Hilbert–Schmidt operators. Use the linear dual on the second factor.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Summability and squared norm one are both required. The map represents a unit vector in the completed bipartite space."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.hsNormSq",
+      "discipline": "physics",
+      "canonical_reference": "Reed and Simon, Methods of Modern Mathematical Physics I, Hilbert space tensor products and Hilbert–Schmidt operators. Use the linear dual on the second factor.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum of squared column norms is the squared Hilbert–Schmidt norm. HilbertTensor proves invariance under changing the basis."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.chosenHilbertBasis",
+      "discipline": "physics",
+      "canonical_reference": "Reed and Simon, Methods of Modern Mathematical Physics I, Hilbert space tensor products and Hilbert–Schmidt operators. Use the linear dual on the second factor.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A fixed orthonormal Hilbert basis evaluates the sums. Its index type need not be countable and no measurement must respect it."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.IsHilbertSchmidt",
+      "discipline": "physics",
+      "canonical_reference": "Reed and Simon, Methods of Modern Mathematical Physics I, Hilbert space tensor products and Hilbert–Schmidt operators. Use the linear dual on the second factor.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The columns at the dual basis must have summable squared norms. There is no finite rank condition."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.maxEntCoeff",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, local isometric extraction. See also Šupić and Bowles, Self-testing of quantum systems: a review, Quantum 4, 337 (2020), state self-testing.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "All d diagonal amplitudes equal 1/√d, giving the normalized target Φ_d."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.extractionError",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, local isometric extraction. See also Šupić and Bowles, Self-testing of quantum systems: a review, Quantum 4, 337 (2020), state self-testing.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The square root sums squared distances across all d² output blocks. Each diagonal subtracts cᵢ times one common unit auxiliary state. Both maps are complex linear isometries on the full input spaces."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.piLpCoordProj",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, local isometric extraction. See also Šupić and Bowles, Self-testing of quantum systems: a review, Quantum 4, 337 (2020), state self-testing.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Projection in the finite ℓ² sum selects one target label and leaves the auxiliary factor intact."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.tensorAct",
+      "discipline": "physics",
+      "canonical_reference": "Reed and Simon, Methods of Modern Mathematical Physics I, Hilbert space tensor products and Hilbert–Schmidt operators. Use the linear dual on the second factor.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Precomposition of the functional by B followed by application of the state and A sends v⊗w to Av⊗Bw on pure tensors."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.IsConnectedLayerGraph",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, general layer partitions and zero-penalty score G, extending Coladangelo, arXiv:1803.05904v2, Eq. (7).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Reflexive transitive reachability for every ordered pair gives connectivity, including the path of length zero."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.layerAdj",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, general layer partitions and zero-penalty score G, extending Coladangelo, arXiv:1803.05904v2, Eq. (7).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A pair in either orientation in any layer gives one undirected adjacency."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.LayerPartition",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, general layer partitions and zero-penalty score G, extending Coladangelo, arXiv:1803.05904v2, Eq. (7).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Two lists store ordered pairs and singletons. Validity is imposed separately for each layer, allowing repeated edges across layers."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.scoreG",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, general layer partitions and zero-penalty score G, extending Coladangelo, arXiv:1803.05904v2, Eq. (7).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each listed pair contributes Hₑ/√8 and each listed singleton contributes Dᵢ in its own layer, with zero penalty."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.singletonDiag",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, general layer partitions and zero-penalty score G, extending Coladangelo, arXiv:1803.05904v2, Eq. (7).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The four diagonal probabilities have weight 1/4, including for unpaired labels at odd d."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.layerBobQ",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, general layer partitions and zero-penalty score G, extending Coladangelo, arXiv:1803.05904v2, Eq. (7).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The two questions of layer ℓ have indices 2ℓ+s for s in {0,1}."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.layerAliceQ",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, general layer partitions and zero-penalty score G, extending Coladangelo, arXiv:1803.05904v2, Eq. (7).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Question zero is shared and the other question is ℓ+1."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.stratProb",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, bipartite strategy and the Born rule. See also Coladangelo, Phys. Rev. A 98, 052115 (2018), quantum correlations.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The state and the two projections indexed by the specified questions and outputs determine each entry of the joint table."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.bornProb",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, bipartite strategy and the Born rule. See also Coladangelo, Phys. Rev. A 98, 052115 (2018), quantum correlations.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real part of the tensor expectation equals the squared projected norm for projectors, as proved in HilbertTensor."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.hsInner",
+      "discipline": "physics",
+      "canonical_reference": "Reed and Simon, Methods of Modern Mathematical Physics I, Hilbert space tensor products and Hilbert–Schmidt operators. Use the linear dual on the second factor.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The column inner products are conjugate linear in the first argument. Their sum converges and is basis independent on Hilbert–Schmidt inputs."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.pairCHSH",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, general layer partitions and zero-penalty score G, extending Coladangelo, arXiv:1803.05904v2, Eq. (7).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The four question terms carry signs +,+,+,− and each sums the product of both local signs times the joint probabilities."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.pairSign",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, general layer partitions and zero-penalty score G, extending Coladangelo, arXiv:1803.05904v2, Eq. (7).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Real indicator subtraction gives +1 on the first endpoint, −1 on the second and zero elsewhere. Reversing both signs preserves their product."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.IsValidLayerPartition",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, general layer partitions and zero-penalty score G, extending Coladangelo, arXiv:1803.05904v2, Eq. (7).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Flattened endpoints followed by singletons cover every vertex without duplicates. A label cannot occur twice in a layer."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.paperLayers",
+      "discipline": "physics",
+      "canonical_reference": "Coladangelo, arXiv:1803.05904v2, Eqs. (5)–(7), as normalized in Robust state certification without cross penalties, Definitions, paper layers.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The pairs begin at 2m+ℓ for m below floor(d/2) and end at its cyclic successor. For odd d the singletons are d−1 and 0 in layers 0 and 1."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.paperLayerCount",
+      "discipline": "physics",
+      "canonical_reference": "Coladangelo, arXiv:1803.05904v2, Eqs. (5)–(7), as normalized in Robust state certification without cross penalties, Definitions, paper layers.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "There is one active layer at d=2 and two for d>2."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.diffBlockProb",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, general layer partitions and zero-penalty score G, extending Coladangelo, arXiv:1803.05904v2, Eq. (7).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Summing ordered answer probabilities outside the same-block event gives the mismatch probability at the indicated questions."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.sameBlock",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, general layer partitions and zero-penalty score G, extending Coladangelo, arXiv:1803.05904v2, Eq. (7).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Both answers may lie anywhere in one pair or coincide at a listed singleton. This is the block event for G and for the even-cycle penalty."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.alternatingCoeff",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Tilted consequences and extension, printed coefficient convention for Coladangelo, arXiv:1803.05904v2, Eq. (22) and item 4.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Parity selects 1 or r. On even d each occurs d/2 times and division by √((d/2)(1+r²)) normalizes the vector."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.tiltJ",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Tilted consequences and extension, definitions of C, J and F extending Coladangelo, arXiv:1803.05904v2, Eq. (22).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The normalization √(8+2u²) is positive and invariant under changing the sign of a tilt."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.scoreF",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Tilted consequences and extension, definitions of C, J and F extending Coladangelo, arXiv:1803.05904v2, Eq. (22).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Edge k uses layer k mod 2, adds uₖ times the oriented marginal difference, divides by its own J and subtracts δC once from the sum. The theorem admits signed tilts."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.crossPenalty",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Tilted consequences and extension, definitions of C, J and F extending Coladangelo, arXiv:1803.05904v2, Eq. (22).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum uses all eight layer and bit triples, with no averaging or terms from the other four question pairs."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.evenTwoLayers",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Tilted consequences and extension, definitions of C, J and F extending Coladangelo, arXiv:1803.05904v2, Eq. (22).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At the even dimensions of both tilted theorems these two shifted matchings exhaust the vertices with no singletons. The raw list helper alone does not assert evenness."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.stratMargA",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Definitions, bipartite strategy and the Born rule. See also Coladangelo, Phys. Rev. A 98, 052115 (2018), quantum correlations.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Alice uses input zero and Bob uses I. Completeness of Bob’s measurements yields the sum over b at any y by stratMargA_eq_sum_stratProb."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.cycleEdge",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Tilted consequences and extension, definitions of C, J and F extending Coladangelo, arXiv:1803.05904v2, Eq. (22).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The directed successor wraps d−1 to 0, including for the marginal term."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.printedU",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Tilted consequences and extension, printed coefficient convention for Coladangelo, arXiv:1803.05904v2, Eq. (22) and item 4.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The absolute value gives the nonnegative printed tilt 2|t|/√(2−t²). Arbitrary signed tilts in item 5 are supplied independently."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.printedT",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Tilted consequences and extension, printed coefficient convention for Coladangelo, arXiv:1803.05904v2, Eq. (22) and item 4.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The signed difference of squared endpoint amplitudes is divided by their sum with the cycle orientation preserved."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.objW",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Tilted consequences and extension, item 5, variational formula for M on the probability simplex.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each edge contributes the sum of twice √((x+y)²+4xy) and uₖ(x−y), divided by J(uₖ). Adjacent zero masses contribute zero."
+    },
+    {
+      "decl": "ColadangeloCHSHNoCross.IsProbSimplex",
+      "discipline": "physics",
+      "canonical_reference": "Robust state certification without cross penalties, Tilted consequences and extension, item 5, variational formula for M on the probability simplex.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Coordinates are nonnegative and sum to one. Strict positivity is proved for the maximizer, leaving boundary competitors in the comparison."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "ColadangeloCHSHNoCross.IsHilbertSchmidt",
+      "kind": "junk_value_api",
+      "justification": "The basis index is chosen from exists_hilbertBasis, which supplies a witness for each complete complex Hilbert space."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.alternatingCoeff",
+      "kind": "division_operator",
+      "justification": "The factors 2 and √((d/2)(1+r²)) are positive in real arithmetic for d ≥ 4."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.alternatingCoeff",
+      "kind": "junk_value_api",
+      "justification": "The real radicand (d/2)(1+r²) is strictly positive on the alternating family."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.alternatingCoeff",
+      "kind": "modulo_operator",
+      "justification": "Reduction of the natural label modulo 2 selects precisely the two parity classes."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.chosenHilbertBasis",
+      "kind": "junk_value_api",
+      "justification": "Both the index type and the basis come from the existence theorem and its witness property. Basis invariance is proved in HilbertTensor."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.cycleEdge",
+      "kind": "modulo_operator",
+      "justification": "A label k in Fin d implies 0 < d. Remainder modulo d sends the last successor to zero."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.evenTwoLayers",
+      "kind": "division_operator",
+      "justification": "Natural division by 2 gives exactly half the labels because both tilted results require even d."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.evenTwoLayers",
+      "kind": "modulo_operator",
+      "justification": "The lower bound d ≥ 4 makes the endpoint modulus positive. The shifted last pair wraps to zero."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.extractionError",
+      "kind": "junk_value_api",
+      "justification": "Every summand is a nonnegative squared Hilbert–Schmidt norm. The finite double sum is nonnegative."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.extractionError",
+      "kind": "nat_truncating_sub",
+      "justification": "The difference acts on continuous linear maps, subtracting the target block in a vector space."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.hsInner",
+      "kind": "junk_value_api",
+      "justification": "The basis has an existence proof. Summable inner terms follow from summable_hsInner_terms for Hilbert–Schmidt maps, including the state after bounded local actions."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.hsNormSq",
+      "kind": "junk_value_api",
+      "justification": "The chosen basis exists. Unit states require summability, and bounded actions, scaling and differences preserve the Hilbert–Schmidt property for the error blocks."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.maxEntCoeff",
+      "kind": "division_operator",
+      "justification": "The divisor √d is positive for every target dimension d ≥ 2."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.maxEntCoeff",
+      "kind": "junk_value_api",
+      "justification": "The cast of the natural dimension is nonnegative, and strictly positive on all target instances."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.objW",
+      "kind": "division_operator",
+      "justification": "Each J(uₖ) is at least √8, even when both endpoint masses vanish."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.objW",
+      "kind": "junk_value_api",
+      "justification": "The simplex has x,y ≥ 0, giving (x+y)²+4xy ≥ 0. Zero on the boundary is legitimate."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.objW",
+      "kind": "nat_truncating_sub",
+      "justification": "Endpoint masses are real. Their difference keeps its sign under the oriented tilt term."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.pairSign",
+      "kind": "nat_truncating_sub",
+      "justification": "Both indicators are real, so the second endpoint receives −1."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.paperLayers",
+      "kind": "division_operator",
+      "justification": "Natural division by 2 deliberately takes the floor for odd dimensions, leaving the singleton."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.paperLayers",
+      "kind": "modulo_operator",
+      "justification": "The moduli are 2 and d ≥ 2. The first endpoint is already below d and the second wraps when appropriate."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.paperLayers",
+      "kind": "nat_truncating_sub",
+      "justification": "The only natural subtraction is d−1. The bound d ≥ 2 prevents truncation before the singleton is shifted."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.printedT",
+      "kind": "division_operator",
+      "justification": "Positive amplitudes give cᵢ²+cⱼ² > 0, including at the wrap edge."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.printedT",
+      "kind": "nat_truncating_sub",
+      "justification": "The numerator is a difference of real squares and can be negative."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.printedU",
+      "kind": "division_operator",
+      "justification": "Positive endpoint squares imply |t| < 1, hence the real divisor √(2−t²) exceeds one."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.printedU",
+      "kind": "junk_value_api",
+      "justification": "The squared bias is below one, so 2−t² is strictly positive."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.printedU",
+      "kind": "nat_truncating_sub",
+      "justification": "The expression 2−t² is real subtraction. The printed input range ensures positivity."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.scoreF",
+      "kind": "division_operator",
+      "justification": "Every local denominator is J(uₖ) = √(8+2uₖ²) > 0."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.scoreF",
+      "kind": "modulo_operator",
+      "justification": "Remainder modulo 2 assigns each edge to the matching of the same parity."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.scoreF",
+      "kind": "nat_truncating_sub",
+      "justification": "The oriented marginal difference and the final penalty subtraction both take place in ℝ."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.scoreG",
+      "kind": "division_operator",
+      "justification": "The pair normalization divides by the positive real number √8."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.scoreG",
+      "kind": "junk_value_api",
+      "justification": "The constant radicand 8 is positive."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.singletonDiag",
+      "kind": "division_operator",
+      "justification": "The factor 1/4 is explicitly real and averages four probabilities with a nonzero divisor."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem1_max_and_robust_selftesting",
+      "kind": "junk_value_api",
+      "justification": "The robustness clause assumes ε ≥ 0, including the exact case ε = 0."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem1_max_and_robust_selftesting",
+      "kind": "nat_truncating_sub",
+      "justification": "The threshold casts L to ℝ before subtracting ε. Large deficits remain admissible."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem2_optimal_scaling_rate",
+      "kind": "division_operator",
+      "justification": "The divisor 2√2π is strictly positive."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem2_optimal_scaling_rate",
+      "kind": "junk_value_api",
+      "justification": "Both 2 and the chosen deficit ε are positive by the strict deficit condition."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem2_optimal_scaling_rate",
+      "kind": "nat_truncating_sub",
+      "justification": "The layer count is cast to ℝ before subtracting ε. Equality to the actual score fixes the deficit."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem3_maximizing_correlation_nonuniqueness",
+      "kind": "division_operator",
+      "justification": "The mismatch 1/d uses real division and d ≥ 4, so the two probabilities differ."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem4_common_tilt_and_alternating_refutation",
+      "kind": "division_operator",
+      "justification": "The amplitude ratio uses a positive cᵢ. The other divisors 4+U², J(u) and √8 are strictly positive."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem4_common_tilt_and_alternating_refutation",
+      "kind": "junk_value_api",
+      "justification": "The proved |U| < 2 gives a positive sine radicand. The rescaled deficit is nonnegative since ε ≥ 0 and J(u) > 0, and 8 is positive."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem4_common_tilt_and_alternating_refutation",
+      "kind": "nat_truncating_sub",
+      "justification": "Both 4−U² and the score threshold minus ε are differences in ℝ."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem5_arbitrary_tilt_robust_selftesting_and_uniqueness",
+      "kind": "division_operator",
+      "justification": "J(u)²−4u² = 8−2u² > 0 implies |2u/J(u)| < 1, so J(u) and every 1+2u/J(u) are positive. The penalty threshold is real 1/2."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem5_arbitrary_tilt_robust_selftesting_and_uniqueness",
+      "kind": "junk_value_api",
+      "justification": "The optimizer coordinates are positive. The universal score bound implies W(z*)−F ≥ 0 for every admissible strategy and penalty."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.theorem5_arbitrary_tilt_robust_selftesting_and_uniqueness",
+      "kind": "nat_truncating_sub",
+      "justification": "The numerator 1−2u/J(u) and gap W(z*)−F are real differences. Their signs follow from the tilt bound and the score inequality."
+    },
+    {
+      "declaration": "ColadangeloCHSHNoCross.tiltJ",
+      "kind": "junk_value_api",
+      "justification": "The radicand 8+2u² is at least 8 for every real tilt."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0
+}

@@ -1,0 +1,300 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "8a6eae1c333a2507c6dd2157747d100427c5215d3b65dbf36e72f5608e086f22",
+    "lake-manifest.json": "efa5a5f2f5ff08f5966424d758bcc8a4cfdf5e4c5013bd65880926810f9b1558",
+    "lakefile.toml": "dfbfe74fef25defd3b3e6fb6c67748e5e5fb1f94a3cc2ea607f71679b61cacd4",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "ae90cc4179613be4b15293878b934332aaa525b8a8370e312a522b236ea43ebc",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "ColadangeloCHSHNoCross.IsHilbertSchmidt",
+        "details": [
+          "Exists.choose"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.alternatingCoeff",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.alternatingCoeff",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.alternatingCoeff",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.chosenHilbertBasis",
+        "details": [
+          "Exists.choose"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.cycleEdge",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.evenTwoLayers",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.evenTwoLayers",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.extractionError",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.hsInner",
+        "details": [
+          "Exists.choose",
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.hsNormSq",
+        "details": [
+          "Exists.choose",
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.maxEntCoeff",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.maxEntCoeff",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.objW",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.objW",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.paperLayers",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.paperLayers",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.paperLayers",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.printedT",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.printedU",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.printedU",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.scoreF",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.scoreF",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.scoreG",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.scoreG",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.singletonDiag",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.theorem1_max_and_robust_selftesting",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.theorem2_optimal_scaling_rate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.theorem2_optimal_scaling_rate",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.theorem3_maximizing_correlation_nonuniqueness",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.theorem4_common_tilt_and_alternating_refutation",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.theorem4_common_tilt_and_alternating_refutation",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.theorem5_arbitrary_tilt_robust_selftesting_and_uniqueness",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.theorem5_arbitrary_tilt_robust_selftesting_and_uniqueness",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ColadangeloCHSHNoCross.tiltJ",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "ColadangeloCHSHNoCross.theorem1_max_and_robust_selftesting": "∃ (d : ℕ) (L : ℕ) (_ : 2 ≤ d) (_ : 1 ≤ L) (layers : Fin L → ColadangeloCHSHNoCross.LayerPartition d) (_ : ∀ (l : Fin L), ColadangeloCHSHNoCross.IsValidLayerPartition (layers l)), True",
+      "ColadangeloCHSHNoCross.theorem2_optimal_scaling_rate": "∃ (d : ℕ) (_ : 3 ≤ d) (ε₀ : ℝ) (_ : 0 < ε₀), True",
+      "ColadangeloCHSHNoCross.theorem3_maximizing_correlation_nonuniqueness": "∃ (d : ℕ) (_ : 4 ≤ d), True",
+      "ColadangeloCHSHNoCross.theorem4_common_tilt_and_alternating_refutation": "∃ (d : ℕ) (_ : Even d) (_ : 4 ≤ d), True",
+      "ColadangeloCHSHNoCross.theorem5_arbitrary_tilt_robust_selftesting_and_uniqueness": "∃ (d : ℕ) (_ : Even d) (_ : 4 ≤ d) (u : Fin d → ℝ) (_ : ∀ (k : Fin d), |u k| < 2), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "ColadangeloCHSHNoCross.theorem1_max_and_robust_selftesting": "98e025a33e228e594d16dc9e7a10cdf408457d340f23cb140e7cdf720e073607",
+      "ColadangeloCHSHNoCross.theorem2_optimal_scaling_rate": "4745b70a3ca9cc31d3abbf0f8796c1b600537cbbff1e5bfdd774fea059226c2c",
+      "ColadangeloCHSHNoCross.theorem3_maximizing_correlation_nonuniqueness": "b325eb2b04797d2a87a3df5cde0a2321197643569d6bd2b769ff81bdc34d74c6",
+      "ColadangeloCHSHNoCross.theorem4_common_tilt_and_alternating_refutation": "a38312508d6a0ae147ae3f5d7319c6dec1117941d6afd1ecb211236cb5de5296",
+      "ColadangeloCHSHNoCross.theorem5_arbitrary_tilt_robust_selftesting_and_uniqueness": "3bd9f8ece83c9709b455521ec6a669fcdf5cde19f46be34822a2ed950954b299"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "ColadangeloCHSHNoCross"
+}
