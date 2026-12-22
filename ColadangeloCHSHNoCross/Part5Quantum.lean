@@ -20,7 +20,9 @@ Implements Sections 6–8 of the proof for every even `d ≥ 4` and arbitrary ti
    `objW u zStar - scoreF hd u δ S ≥ κ * crossPenalty hd S + ∑ k, h_k * N_k`
    with `κ = 17/24 - √2/2 > 0` for all `δ ≥ 1/2`.
 3. Section 7 Bamps–Pironio SOS identity, equations (7), spectral `signOp`/`posProj` bounds,
-   and uniform local isometric extraction of `∑ √(zStar i) |ii⟩` into `H_A, H_B` with constant
+   and uniform local isometric extraction of `∑ √(zStar i) |ii⟩` via local isometries into
+   `PiLp 2 (fun _ : Fin d => H_A)` and `PiLp 2 (fun _ : Fin d => H_B)` (the `d`-dimensional
+   target register tensored with the auxiliary spaces `H_A, H_B`) with constant
    `K > 0` independent of `S` and `δ ≥ 1/2`.
 4. Section 8 full `3 × 4` correlation table uniqueness at `scoreF hd u δ S = objW u zStar`.
 -/
@@ -83,7 +85,9 @@ def sec7GlobalConst {d : ℕ} (u zStar : Fin d → ℝ) : ℝ :=
 set_option maxHeartbeats 2400000 in
 /-- **Section 7 Uniform Robust Extraction:**
 For even `d ≥ 4`, `∀ k, |u k| < 2`, simplex maximizer `zStar`, and ANY `δ ≥ 1/2` and strategy `S`,
-there exist local isometries into `H_A, H_B` and unit `ξ` extracting `∑ √(zStar i) |ii⟩` with
+there exist local isometries into `PiLp 2 (fun _ : Fin d => H_A)` and
+`PiLp 2 (fun _ : Fin d => H_B)` (the `d`-dimensional target register tensored with the auxiliary
+spaces `H_A, H_B`) and unit auxiliary state `ξ` extracting `∑ √(zStar i) |ii⟩` with
 error `≤ sec7GlobalConst u zStar * √(objW u zStar - scoreF hd u δ S)`. -/
 lemma section7_uniform_extraction {d : ℕ} (heven : Even d) (hd : 4 ≤ d)
     {u : Fin d → ℝ} (hu : ∀ k : Fin d, |u k| < 2)

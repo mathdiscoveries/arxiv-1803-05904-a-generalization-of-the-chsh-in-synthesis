@@ -18,8 +18,10 @@ Completes Section 2 of the proof and establishes `theorem1_max_and_robust_selfte
    `∑'_{k, ¬ (d ∣ k + 1)} (s_0 k - s_0 (k + 1))² ≤ 2 B ≤ 160 ε` on connected layer graphs.
 2. Packet-averaging variance bound `‖s_0 - w‖_{ℓ²} ≤ √80 * d * √ε`, truncation to the
    Schmidt support of `S.psi`, and decreasing-eigenvalue comparison `‖s - s_0‖_{ℓ²} ≤ h ≤ 2 √ε`.
-3. Explicit local isometries `V_A, V_B` into `WithLp 2 (H_A × H_A)` and `WithLp 2 (H_B × H_B)`
-   and unit auxiliary state `ξ` achieving `extractionError ≤ 24 * d * √ε`.
+3. Explicit local isometries `V_A, V_B` into `PiLp 2 (fun _ : Fin d => WithLp 2 (H_A × H_A))`
+   and `PiLp 2 (fun _ : Fin d => WithLp 2 (H_B × H_B))` (the `d`-dimensional extracted register
+   tensored with the auxiliary spaces `WithLp 2 (H_A × H_A)` and `WithLp 2 (H_B × H_B)`) and
+   unit auxiliary state `ξ` achieving `extractionError ≤ 24 * d * √ε`.
 4. Disconnected layer-graph counterexample achieving `scoreG = L` on a connected component
    of size `1 ≤ m < d` with `extractionError ≠ 0` for all local extractions of `Φ_d`.
 -/
@@ -1736,7 +1738,9 @@ variable {H_A : Type uA} {H_B : Type uB}
 set_option maxHeartbeats 1800000 in
 /-- Connected robust extraction in Part 1:
 for any connected valid layer system (`d ≥ 2`, `L ≥ 1`) and strategy with `scoreG ≥ L - ε`,
-there exist local isometries into `WithLp 2 (H_A × H_A)` and `WithLp 2 (H_B × H_B)` and a unit
+there exist local isometries into `PiLp 2 (fun _ : Fin d => WithLp 2 (H_A × H_A))` and
+`PiLp 2 (fun _ : Fin d => WithLp 2 (H_B × H_B))` (the `d`-dimensional target register tensored
+with the auxiliary spaces `WithLp 2 (H_A × H_A)` and `WithLp 2 (H_B × H_B)`) and a unit
 auxiliary state `ξ` extracting `Φ_d` with error `≤ 24 * d * √ε`. -/
 lemma part1_connected_extraction {d L : ℕ} (hd : 2 ≤ d) (hL : 1 ≤ L)
     (layers : Fin L → LayerPartition d) (hvalid : ∀ l, IsValidLayerPartition (layers l))

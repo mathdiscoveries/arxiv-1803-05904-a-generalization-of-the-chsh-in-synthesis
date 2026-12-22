@@ -271,6 +271,135 @@
       ]
     },
     {
+      "path": "ColadangeloCHSHNoCross/Part1.lean",
+      "source_sha256": "ad6cf9ac9d8957f52596078f64a21e5ae25890bbe666a994f9fdab31380ce312",
+      "source_lines": 2652,
+      "reader_sha256": "ad6cf9ac9d8957f52596078f64a21e5ae25890bbe666a994f9fdab31380ce312",
+      "reader_lines": 2652,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "f24b129e2f6de7cbfcebaacaa79feeb8cc3cc9b9d4ea284615520d30799acaa1",
+      "dossier_code_sha256": "b4783e0d1d506a3aaf04086673ce18503fbe6019f5246265f7bef79aef6791cd",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          498,
+          false,
+          "mod_doc"
+        ],
+        [
+          503,
+          false,
+          "decl_doc"
+        ],
+        [
+          688,
+          false,
+          "mod_doc"
+        ],
+        [
+          692,
+          false,
+          "decl_doc"
+        ],
+        [
+          709,
+          false,
+          "decl_doc"
+        ],
+        [
+          1625,
+          false,
+          "mod_doc"
+        ],
+        [
+          1630,
+          false,
+          "decl_doc"
+        ],
+        [
+          2161,
+          false,
+          "decl_doc"
+        ],
+        [
+          2447,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ColadangeloCHSHNoCross/Part5Quantum.lean",
+      "source_sha256": "a0b2d6dd81fc8c574851429bbbd5398e5adffb491f5698065c91c433c96a81bc",
+      "source_lines": 2076,
+      "reader_sha256": "a0b2d6dd81fc8c574851429bbbd5398e5adffb491f5698065c91c433c96a81bc",
+      "reader_lines": 2076,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ef48ba4d27bef0490aed7b43b3b045a95563e9ec797da2529ae0cc2d5e467c99",
+      "dossier_code_sha256": "0ce5c33aaf85b89bf880c0b0af5c3f6e0c987bce11a9d42840afdc76143da459",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          811,
+          false,
+          "mod_doc"
+        ],
+        [
+          815,
+          false,
+          "decl_doc"
+        ],
+        [
+          830,
+          false,
+          "decl_doc"
+        ],
+        [
+          1844,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "ColadangeloCHSHNoCross/fidelity-packet-record.json",
       "source_sha256": "ee4138f144feb6d2e4d44d783f4cdb8c5932bb02299724396dfae905b6669214",
       "source_lines": 305,
@@ -282,15 +411,15 @@
       "path": "ColadangeloCHSHNoCross/fidelity.json",
       "source_sha256": "5eb9b1294802e3c625dfc851b6ee3632014ecdeb65a44fc90923f8a3ef1ec0cf",
       "source_lines": 748,
-      "reader_sha256": "ce3781d4f9e3a9b7acca728b4cfeb7db73cf3b9b1174b9633ac54729733b60e9",
-      "reader_lines": 724,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "2fff1a6743fced205779fbd57fe2a9a5f3f110d4e6505b987d27e58179438b29",
+      "reader_lines": 725,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "ColadangeloCHSHNoCross/receipt.json",
-      "source_sha256": "9a519b06b591c7e5d11fad1e4d815009913ce271b01fc36b1bddedfc8530f2f6",
-      "source_lines": 5205,
-      "reader_sha256": "80753c3ed5206f66d77d9ed090a63f3637d384d9d871ba464017c3586272c435",
+      "source_sha256": "78fc0683d252ef1399709320b83cb61c2ef8825b60bdacb04d7bbeacdd4daccd",
+      "source_lines": 5207,
+      "reader_sha256": "21aa327be44ce92b58347e2a4f92296e23827d68477e9a555dd6334f9498c6e4",
       "reader_lines": 4785,
       "summary": "standalone reader metadata export"
     },

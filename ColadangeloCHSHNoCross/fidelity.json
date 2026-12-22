@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "ColadangeloCHSHNoCross",
   "discipline": "physics",
-  "sources_sha256": "e2207c6dd64c1f74db16c311ee34369d613e9125c2578a19d95f5b218ce0e096",
+  "sources_sha256": "dc99b54dcbd2ad72202ec060de116f319de9b2ac9d315ef0446df76121b0227d",
   "scope": {
     "axiom_reports": 359,
     "specification_definitions": 45,
@@ -720,5 +720,6 @@
     }
   ],
   "verdict": "PASS",
-  "blocking_reds": 0
+  "blocking_reds": 0,
+  "shipped_source_files": 24
 }
