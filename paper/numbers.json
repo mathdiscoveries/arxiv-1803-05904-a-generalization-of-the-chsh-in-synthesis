@@ -1,0 +1,163 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "edge_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "imbalance_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "imbalance_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "imbalance_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "imbalance_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "imbalance_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "imbalance_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "imbalance_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "imbalance_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "imbalance_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "imbalance_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "imbalance_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "imbalance_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "imbalance_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "imbalance_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "all_cuts",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "cuts": {
+      "auxiliary": false,
+      "key": "cuts",
+      "note": "Nonconstant binary cuts of the path",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    }
+  }
+}
