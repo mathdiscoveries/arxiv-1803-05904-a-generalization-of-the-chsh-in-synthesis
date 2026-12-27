@@ -1,4 +1,4 @@
-"""Average the cut imbalance exactly over both layers of a four-label path."""
+"""Average the absolute cut imbalance over signs, adding both path layers."""
 
 # Standard Library
 from fractions import Fraction
