@@ -25,10 +25,12 @@ Hilbert spaces:
 3. Positive HS spectral theorem via finite-rank HS approximation + Cantor diagonalization
    + inductive rank-1 deflation (`hsPosSpectral`);
 4. Schmidt decomposition (`schmidtDecomp`) of any Hilbert–Schmidt bipartite state `Ψ`;
-5. Commutator bound (1):
+5. For Hilbert–Schmidt `Ψ` and self-adjoint `M, N`, commutator bound (1)
    `hsOpNormSq (sqrtRhoA Ψ * M - M * sqrtRhoA Ψ) ≤ 2 * hsNormSq (tensorAct M 1 Ψ - tensorAct 1 N Ψ)`;
-6. Label-respecting eigenbasis of `D_0 = ∑_i P_i D P_i` and the Abel-summation trace
-   inequality `∑' k, (s₁ k - s₂ k)² ≤ hsOpNormSq (D₁ - D₂)`.
+6. Label-respecting spectral expansion of `D_0 = ∑_i P_i D P_i` on its support for a PVM
+   and positive self-adjoint HS operator `D` with `d ≥ 1`. The Abel-summation trace inequality
+   `∑' k, (s₁ k - s₂ k)² ≤ hsOpNormSq (D₁ - D₂)` compares the nonincreasing eigenvalue lists
+   of positive self-adjoint HS operators, padded with zeros in finite rank.
 -/
 
 @[expose] public noncomputable section
@@ -405,8 +407,9 @@ lemma norm_finiteOrthoProj_le_one {ι : Type*} (F : Finset ι) (e : ι → H)
     linarith [sq_nonneg ‖x - P x‖]
   nlinarith [norm_nonneg (P x), norm_nonneg x]
 
-/-- Operator Bessel inequality: for any finite pairwise-orthogonal system of unit/zero vectors,
-`∑ k ∈ F, ‖T (e k)‖² = hsOpNormSq (T * finiteOrthoProj F e) ≤ hsOpNormSq T`. -/
+/-- For a finite orthogonal system of unit or zero vectors and a bounded operator `T`,
+`∑ k ∈ F, ‖T (e k)‖² = hsOpNormSq (T * finiteOrthoProj F e)`. The next lemma bounds
+this sum by `hsOpNormSq T` for Hilbert–Schmidt `T`. -/
 lemma sum_sq_norm_apply_eq_hsOpNormSq_mul_proj {ι : Type*} (F : Finset ι) (e : ι → H)
     (horth : ∀ j ∈ F, ∀ k ∈ F, j ≠ k → ⟪e j, e k⟫_ℂ = 0)
     (hnorm : ∀ k ∈ F, ‖e k‖ = 1 ∨ e k = 0)
@@ -1156,7 +1159,7 @@ def hsPosSpectral {T : H →L[ℂ] H}
         exact pow_le_pow_left₀ (norm_nonneg _) h1 2
     -- Prove unconditional `HasSum` directly from `hsq_summ` + orthogonality + `hrange`!
     have hUncond : Summable fun k => ((s k : ℂ) * ⟪e k, x⟫_ℂ) • e k := by
-      -- Use `cauchySeq_finset_iff_vanishing_norm` / Pythagoras for finite orthogonal sums!
+      -- Use `summable_iff_cauchySeq_finset`, `Metric.cauchySeq_iff` and Pythagoras for finite orthogonal sums.
       rw [summable_iff_cauchySeq_finset]
       rw [Metric.cauchySeq_iff]
       intro ε hε
@@ -1490,7 +1493,7 @@ lemma hsOpNormSq_comm_le_two_mul_diff {Ψ : StrongDual ℂ H_B →L[ℂ] H_A} (h
   have hPA_D : PA * D = D := by
     have : (1 - QA) * D = D := by rw [sub_mul, one_mul, hQA_D, sub_zero]
     simpa [QA] using this
-  -- Parseval on `PA x` in the orthonormal family `sd.e`:
+  -- In Parseval for `PA x`, only the `sd.e k` with `sd.s k > 0` form an orthonormal family. The rest are zero.
   have hPA_parseval : ∀ x : H_A, HasSum (fun k => ‖⟪sd.e k, x⟫_ℂ‖ ^ 2) (‖PA x‖ ^ 2) := by
     intro x
     -- `PA x` lies in `K = closure (span (range sd.e))`; finite projections `F_N = range N` approximate `PA x`!
@@ -1863,14 +1866,14 @@ lemma hsOpNormSq_comm_le_two_mul_diff {Ψ : StrongDual ℂ H_B →L[ℂ] H_A} (h
 
 end SchmidtAndCommutator
 
-/-! ### 5. Label-Respecting Eigenbasis of `D_0` and Abel-Summation Trace Inequality -/
+/-! ### 5. Label-Respecting Spectral Expansion of `D_0` and Abel-Summation Trace Inequality -/
 
 section LabelEigenAndTrace
 
 variable {H : Type uA} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- Label-respecting eigenbasis of `D_0 = ∑ i : Fin d, P i * D * P i` for a PVM `P`
-and positive self-adjoint HS operator `D`. -/
+/-- Label-respecting spectral expansion of `D_0 = ∑ i : Fin d, P i * D * P i` for a PVM `P`
+and positive self-adjoint HS operator `D`, with zero vectors at zero eigenvalues. -/
 structure LabelEigenDecomp {d : ℕ} (P : Fin d → (H →L[ℂ] H)) (D : H →L[ℂ] H) where
   s : ℕ → ℝ
   lab : ℕ → Fin d
@@ -1887,8 +1890,8 @@ structure LabelEigenDecomp {d : ℕ} (P : Fin d → (H →L[ℂ] H)) (D : H →L
   hasSum_D0 : ∀ x, HasSum (fun k => ((s k : ℂ) * ⟪u k, x⟫_ℂ) • u k)
     ((∑ i : Fin d, P i * D * P i) x)
 
-/-- Construct a label-respecting globally decreasing eigenbasis of `D_0 = ∑_i P_i D P_i`
-by merging the `d` block spectral decompositions of `P_i D P_i` (`d ≥ 1`). -/
+/-- Merge the `d` block decompositions of `P_i D P_i` (`d ≥ 1`) into a label-respecting
+spectral expansion of `D_0` in nonincreasing eigenvalue order, with zero padding. -/
 def labelEigenDecomp {d : ℕ} (hd : 0 < d) {P : Fin d → (H →L[ℂ] H)} (hP : IsPVM P)
     {D : H →L[ℂ] H} (hDsa : ContinuousLinearMap.adjoint D = D)
     (hDpos : ∀ x : H, 0 ≤ (⟪x, D x⟫_ℂ).re) (hDhs : IsHSOp D) :
@@ -2405,7 +2408,7 @@ lemma tsum_sq_sub_le_hsOpNormSq_sub {D₁ D₂ : H →L[ℂ] H}
   rw [hdiff_eq, hsOpNormSq_sub hD₁hs hD₂hs, hD₁_norm, hD₂_norm]
   -- It suffices to prove `(hsOpInner D₁ D₂).re ≤ ∑' k, s₁ k * s₂ k`!
   suffices htr : (hsOpInner D₁ D₂).re ≤ ∑' k, s₁ k * s₂ k by linarith
-  -- Expand `(hsOpInner D₁ D₂).re` in ENNReal via Tonelli!
+  -- Form the squared-overlap matrix and bound the real inner product using finite-rank truncations.
   let M : ℕ → ℕ → ℝ := fun j k => ‖⟪e₁ j, e₂ k⟫_ℂ‖ ^ 2
   have hM_nn : ∀ j k, 0 ≤ M j k := fun _ _ => sq_nonneg _
   have hrow_le : ∀ N j, ∑ k ∈ Finset.range N, M j k ≤ 1 := by

@@ -24,8 +24,10 @@ Formalizes all five main results on Coladangelo's generalized CHSH inequality
 2. Optimality of the `d * √ε` scaling rate (`≥ d * √ε / (2 * √2 * π)`) for `d ≥ 3`;
 3. Non-uniqueness of maximizing correlations at zero penalty for every `d ≥ 4`
    (probability `0` vs `1 / d` of outcomes in different layer-0 blocks at `(x, y) = (0, 0)`);
-4. Printed tilt equivalence, common-tilt bound `2 * √8 / J(u)` with robust `Φ_d` extraction,
-   and refutation of self-testing for alternating unequal printed coefficients at every `δ ≥ 0`;
+4. For even `d ≥ 4`, the printed tilt identity for positive unit amplitudes and the attained
+   bound `2 * √8 / J(u)` with robust `Φ_d` extraction for common `|u| < 2` and `δ ≥ 0`.
+   For every `δ ≥ 0`, normalized printed amplitudes proportional to `(1, r, …, 1, r)` with
+   `0 < r < 1` give a maximizing strategy that cannot extract the specified state exactly.
 5. Arbitrary tilts `|u_e| < 2` on the even cycle (`d ≥ 4`) at `δ ≥ 1/2`: unique strictly
    positive simplex maximizer `z*` of `W`, exact `M = 2` product criterion (`M < 2` for
    nonuniform printed coefficients), unique full `3 × 4` maximizing correlation table,
@@ -312,7 +314,7 @@ def printedU {d : ℕ} (c : Fin d → ℝ) (k : Fin d) : ℝ :=
   let t := printedT c k
   2 * |t| / Real.sqrt (2 - t ^ 2)
 
-/-- Alternating positive coefficient vector proportional to `(1, r, 1, r, …, 1, r)` on even `d`. -/
+/-- For positive even `d` and `r > 0`, the positive unit vector proportional to `(1, r, …, 1, r)`. -/
 def alternatingCoeff (d : ℕ) (r : ℝ) (i : Fin d) : ℝ :=
   (if i.val % 2 = 0 then (1 : ℝ) else r) / Real.sqrt (((d : ℝ) / 2) * (1 + r ^ 2))
 

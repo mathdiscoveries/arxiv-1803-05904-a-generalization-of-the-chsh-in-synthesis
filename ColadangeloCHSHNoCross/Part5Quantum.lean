@@ -350,7 +350,7 @@ lemma section7_uniform_extraction {d : ℕ} (heven : Even d) (hd : 4 ≤ d)
       exact (bornProb_eq_hsNormSq_of_proj S.psi_unit.1 ((S.A_pvm 0).1 r)
         ((S.A_pvm 0).2.1 r) adjoint_one_eq (one_mul _)).symm
     rw [← h1, hvr_eq, Real.sq_sqrt (hzStar.1 r)]
-  -- Build coherent layer-0 Bob projections `M r := H_{e0 r}^± * T0_{e0 r}` and isometries `V_A, V_B`!
+  -- Compose Bob's layer-0 block and spectral projections to form the operators `M r` used in `V_B`.
   let e0 : Fin d → Fin d := fun r => ⟨2 * (r.val / 2), by omega⟩
   let T0_op : Fin d → (H_B →L[ℂ] H_B) := fun k => S.B 0 (cycleEdge k).1 + S.B 0 (cycleEdge k).2
   let M : Fin d → (H_B →L[ℂ] H_B) := fun r =>
@@ -598,7 +598,7 @@ lemma section7_uniform_extraction {d : ℕ} (heven : Even d) (hd : 4 ≤ d)
     -- By triangle inequality in `ℓ²(Fin d)`:
     -- `√(∑_r ‖block(r, r) - √z*_r ξ‖²) ≤ √(∑_r (C_M η)²) + √(∑_r (2 √z*_r C_1 η)²) = √d * C_M * η + 2 * C_1 * η`!!
     -- Total `extractionError ≤ √((d * C_M * η)² + (d * C_M * η + 2 * C_1 * η)²) ≤ 2 * d * C_M * η + 2 * C_1 * η ≤ C_2 * η`!!
-    -- NO `d²` AT ALL! IT'S LINEAR IN `d` AND FITS `C_2` WITH ROOM TO SPARE!!
+    -- Summing squared errors by column saves a factor of `d`. Both `C_M` and `C_1` depend on `d`.
     have hblock_id : ∀ r s : Fin d,
         tensorAct ((piLpCoordProj r).comp V_A.toContinuousLinearMap)
                   ((piLpCoordProj s).comp V_B.toContinuousLinearMap) S.psi =
@@ -903,8 +903,8 @@ variable {H_A : Type uA} {H_B : Type uB}
   [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [CompleteSpace H_A]
   [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B]
 
-/-- Explicit closed-form `3 × 4` correlation table `pTable d u zStar` determined purely by
-`d, u, zStar` (matching Section 8 of the proof). -/
+/-- Section 8 probability formula for outcomes `a, b` on the same edge `k` at local inputs
+`r, s`. The full table uses this formula together with a separate rule for different layers. -/
 private def pTableSame {d : ℕ} (zStar : Fin d → ℝ) (k : Fin d) (r s : Fin 2) (a b : Fin d) : ℝ :=
   let e := cycleEdge k
   let a_k := optEdgeTilt (zStar e.1) (zStar e.2)

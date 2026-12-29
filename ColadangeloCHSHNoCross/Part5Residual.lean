@@ -26,7 +26,8 @@ variable {H_A : Type uA} {H_B : Type uB}
   [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [CompleteSpace H_A]
   [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [CompleteSpace H_B]
 
-/-- Section 6 residual operator `R_{sb} = I/2 - (λ + b w) Z - z (b w - λ) X` on Alice's space. -/
+/-- With `β = (-1)^b`, `z = (-1)^s`, `w = 1/J(a)` and `λ = a/(2J(a))`, Alice's Section 6
+residual is `R_{sb} = I/2 - (λ + β w) Z - z (β w - λ) X`. -/
 def sec6ResidualOp (Z X : H_A →L[ℂ] H_A) (a : ℝ) (s b : Fin 2) : H_A →L[ℂ] H_A :=
   let J := tiltJ a
   let w := 1 / J

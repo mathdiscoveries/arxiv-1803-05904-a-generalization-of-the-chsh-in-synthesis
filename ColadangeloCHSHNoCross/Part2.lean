@@ -19,7 +19,7 @@ open scoped BigOperators InnerProductSpace
 
 universe uA uB uA' uB'
 
-/-! ### 1. Validity and Connectivity of `paperLayers` and `evenTwoLayers` -/
+/-! ### 1. Validity of `paperLayers` for `d ≥ 2` and validity and connectivity of `evenTwoLayers` for even `d ≥ 4` -/
 
 section LayerValidity
 

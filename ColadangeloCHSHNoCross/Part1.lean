@@ -16,8 +16,8 @@ set_option autoImplicit false
 Completes Section 2 of the proof and establishes `theorem1_max_and_robust_selftesting`:
 1. Exact spectral-cut divisibility bound (equation (3)):
    `∑'_{k, ¬ (d ∣ k + 1)} (s_0 k - s_0 (k + 1))² ≤ 2 B ≤ 160 ε` on connected layer graphs.
-2. Packet-averaging variance bound `‖s_0 - w‖_{ℓ²} ≤ √80 * d * √ε`, truncation to the
-   Schmidt support of `S.psi`, and decreasing-eigenvalue comparison `‖s - s_0‖_{ℓ²} ≤ h ≤ 2 √ε`.
+2. Packet-averaging variance bound `‖s_0 - w‖_{ℓ²} ≤ √80 * d * √ε`, truncation to packets
+   meeting the Schmidt support of `S.psi`, and eigenvalue comparison `‖s - s_0‖_{ℓ²} ≤ h ≤ 2 √ε`.
 3. Explicit local isometries `V_A, V_B` into `PiLp 2 (fun _ : Fin d => WithLp 2 (H_A × H_A))`
    and `PiLp 2 (fun _ : Fin d => WithLp 2 (H_B × H_B))` (the `d`-dimensional extracted register
    tensored with the auxiliary spaces `WithLp 2 (H_A × H_A)` and `WithLp 2 (H_B × H_B)`) and

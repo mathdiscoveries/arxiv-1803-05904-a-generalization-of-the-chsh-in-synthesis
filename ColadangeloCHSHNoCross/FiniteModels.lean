@@ -20,7 +20,7 @@ elementary obstruction theorems for Parts 1–5:
 2. Real 2D pair-plane projectors and ideal strategies for arbitrary valid `LayerPartition`s
    (including component-restricted strategies for disconnected graphs and tilted strategies);
 3. Universal `extractionError` lower bound for `diagState q` against `Φ_d` (Part 2);
-4. Universal `extractionError ≠ 0` obstructions for rank `m < d` against `Φ_d` (Part 1)
+4. Universal `extractionError ≠ 0` obstructions for states on `ℂ^m ⊗ ℂ^m` with `m < d` against `Φ_d` (Part 1)
    and `Φ_d` against nonuniform positive `c` (Part 4) over arbitrary auxiliary spaces `H'_A, H'_B`.
 -/
 
@@ -570,8 +570,8 @@ lemma rankOneOp_mul_rankOneOp_eq {d : ℕ} (u v w z : EuclideanSpace ℂ (Fin d)
   simp only [mul_apply_eq_comp, smul_apply, rankOneOp_apply, inner_smul_right, smul_smul]
   rw [mul_comm]
 
-/-- Orthogonal 2-outcome PVM projectors on `EuclideanSpace ℂ (Fin d)` for a pair `e = (i, j)`
-with angle `θ`: `±` eigenspaces of `cos θ Z_e + sin θ X_e` inside `span{e_i, e_j}`. -/
+/-- For `i ≠ j`, a spectral projection of `cos θ Z_e + sin θ X_e` on the pair plane, extended
+by zero on its orthogonal complement. The eigenvalue is `+1` if `sgn = 1` and `-1` otherwise. -/
 def pairAngleProj {d : ℕ} (i j : Fin d) (θ : ℝ) (sgn : ℝ) :
     EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d) :=
   let a : ℝ := Real.cos (θ / 2)
@@ -581,7 +581,7 @@ def pairAngleProj {d : ℕ} (i j : Fin d) (θ : ℝ) (sgn : ℝ) :
     else (-b : ℂ) • stdVec i + (a : ℂ) • stdVec j
   rankOneOp v v
 
-/-- The unit vector whose rank-one projector is `pairAngleProj i j θ sgn`. -/
+/-- For `i ≠ j`, the unit vector whose rank-one projector is `pairAngleProj i j θ sgn`. -/
 def pairAngleVec {d : ℕ} (i j : Fin d) (θ : ℝ) (sgn : ℝ) : EuclideanSpace ℂ (Fin d) :=
   if sgn = 1 then
     ((Real.cos (θ / 2) : ℝ) : ℂ) • stdVec i + ((Real.sin (θ / 2) : ℝ) : ℂ) • stdVec j

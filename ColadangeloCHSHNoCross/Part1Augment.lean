@@ -628,8 +628,8 @@ lemma sum_bitSign_mul {d : ℕ} (u v : Fin d) :
         _ = -(∑ σ : Fin d → Bool, bitSign (σ u) * bitSign (σ v)) := Finset.sum_neg_distrib _
     linarith
 
-/-- Randomized reflection built from a valid `LayerPartition`, a PVM `M`, a sign assignment
-`σ : Fin d → Bool`, and the `2 × 2` real qubit matrix `(q00, q01, q10, q11)` used on singletons. -/
+/-- Signed block operator for a valid `LayerPartition`, PVM `M` and signs `σ`. It is a reflection
+when the real matrix with rows `(q00, q01)` and `(q10, q11)` used on singletons is a symmetric involution. -/
 def layerReflection {d : ℕ} {H : Type uA}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (P : LayerPartition d) (M : Fin d → (H →L[ℂ] H)) (σ : Fin d → Bool)
@@ -1925,7 +1925,7 @@ lemma two_mul_compression_sq_le_eight_deficit {d L : ℕ}
           rcases ha with rfl | rfl <;> rcases ha' with h1 | h2 <;> simp_all
     have hfind_sing : ∀ a ∈ (layers l).singletons, (layers l).pairs.find? (fun e => a == e.1 || a == e.2) = none := by
       intro a ha; rw [List.find?_eq_none]; intro e he; have hd := hp.2.2.1 e he a ha; simp [hd.1, hd.2]
-    -- Helper: for any `u ≠ v` and signs `c0, c1 ∈ {-1, 1}`, average of `((c0 s_v - s_u)² + (c1 s_v - d s_u)²)/2` is `2`!
+    -- For distinct labels, averaging over independent signs cancels both mixed terms.
     have hindep : ∀ (u v : Fin d) (α₀ β₀ α₁ β₁ : ℝ), u ≠ v →
         α₀ ^ 2 = 1 → β₀ ^ 2 = 1 → α₁ ^ 2 = 1 → β₁ ^ 2 = 1 →
         (2 ^ d : ℝ)⁻¹ * ∑ σ : Fin d → Bool,

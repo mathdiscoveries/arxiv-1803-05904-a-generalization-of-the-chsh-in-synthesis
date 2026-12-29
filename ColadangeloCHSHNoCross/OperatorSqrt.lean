@@ -16,7 +16,7 @@ set_option autoImplicit false
 # Elementary Banach-Algebra Operator Square Root, Sign, and Spectral Projection (`OperatorSqrt.lean`)
 
 Constructs the positive square root `sqrtOp T` of any bounded positive self-adjoint
-operator `T : H →L[ℂ] H` via the monotone Newton/fixed-point iteration
+operator `T : H →L[ℂ] H` via the monotone fixed-point iteration
 `p_{n+1}(t) = (t + p_n(t)²) / 2` (norm-convergent without Borel functional calculus or
 weak topology), and derives:
 - `absOp S := sqrtOp (S * S)`
@@ -202,7 +202,7 @@ private lemma norm_evalOp_le {p : List ℝ} (hp : polyNonneg p) {X : H →L[ℂ]
 
 end OpPoly
 
-/-! ### 2. Monotone Newton/Fixed-Point Polynomial Sequence `p_{n+1}(t) = (t + p_n(t)²) / 2` -/
+/-! ### 2. Monotone Fixed-Point Polynomial Sequence `p_{n+1}(t) = (t + p_n(t)²) / 2` -/
 
 def pList : ℕ → List ℝ
   | 0 => []
@@ -316,7 +316,7 @@ omit [CompleteSpace H] in
 private lemma inner_self_re_eq_norm_sq (x : H) : (⟪x, x⟫_ℂ).re = ‖x‖ ^ 2 := by
   rw [inner_self_eq_norm_sq_to_K, sq, sq]; simp
 
-/-- If `A` is self-adjoint and `|⟪x, A x⟫.re| ≤ M * ‖x‖²` for all `x`, then `‖A‖ ≤ M`. -/
+/-- If `M ≥ 0`, `A` is self-adjoint and `|⟪x, A x⟫.re| ≤ M * ‖x‖²` for all `x`, then `‖A‖ ≤ M`. -/
 lemma opNorm_le_of_selfAdjoint_quad {A : H →L[ℂ] H}
     (hAsa : ContinuousLinearMap.adjoint A = A) {M : ℝ} (hM : 0 ≤ M)
     (hquad : ∀ x : H, |(⟪x, A x⟫_ℂ).re| ≤ M * ‖x‖ ^ 2) : ‖A‖ ≤ M := by
@@ -642,7 +642,7 @@ lemma absOp_comm_self {S : H →L[ℂ] H} (hS : ContinuousLinearMap.adjoint S = 
     S * absOp S = absOp S * S :=
   sqrtOp_comm (mul_self_selfAdjoint hS) (mul_self_pos hS) (by rw [mul_assoc])
 
-/-- Nonnegative spectral subspace `closure(range(|S| + S))` of self-adjoint `S`. -/
+/-- Strictly positive spectral subspace `closure(range(|S| + S))` of self-adjoint `S`. -/
 def posSubspace (S : H →L[ℂ] H) : Submodule ℂ H :=
   (LinearMap.range (absOp S + S).toLinearMap).topologicalClosure
 
@@ -652,12 +652,12 @@ lemma hasOrthogonalProjection_posSubspace (S : H →L[ℂ] H) :
     (Submodule.isClosed_topologicalClosure _).completeSpace_coe
   Submodule.HasOrthogonalProjection.ofCompleteSpace (posSubspace S)
 
-/-- Spectral projection onto `[0, ∞)` for self-adjoint `S`: orthogonal projection onto `posSubspace S`. -/
+/-- Orthogonal projection onto `posSubspace S`, the spectral subspace for `(0, ∞)` when `S` is self-adjoint. -/
 def posProj (S : H →L[ℂ] H) : H →L[ℂ] H :=
   have := hasOrthogonalProjection_posSubspace S
   (posSubspace S).subtypeL.comp (posSubspace S).orthogonalProjectionOnto
 
-/-- Spectral sign reflection `signOp S = 2 P_+ - I` (with `+1` at zero). -/
+/-- For self-adjoint `S`, the spectral sign reflection `2 P_+ - I` acts by `-1` at zero. -/
 def signOp (S : H →L[ℂ] H) : H →L[ℂ] H :=
   (2 : ℂ) • posProj S - 1
 

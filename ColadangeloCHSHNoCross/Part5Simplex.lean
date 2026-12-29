@@ -284,7 +284,7 @@ lemma edgeF_eq_legendre_iff (a : ℝ) {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) 
     rw [hrel, sub_self, zero_pow two_ne_zero, mul_zero, sub_eq_zero] at hdiff
     nlinarith [edgeF_nonneg x y, tiltJ_linear_nonneg a hx hy]
 
-/-- Minimizing tilt for `(x, y)` with `x + y > 0`. -/
+/-- Minimizing tilt for nonnegative `x, y` with `x + y > 0`. -/
 def optEdgeTilt (x y : ℝ) : ℝ :=
   invTilt ((x - y) / (x + y))
 
@@ -316,7 +316,8 @@ lemma edgeF_eq_optEdgeTilt {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hxy : 0 < 
   field_simp [ne_of_gt hJ, ne_of_gt hxy] at hrel
   linarith
 
-/-- Midpoint concavity of `edgeF`, with strictness whenever `x₁ y₂ ≠ x₂ y₁`. -/
+/-- Midpoint concavity of `edgeF` on nonnegative inputs. For positive inputs with
+`x₁ y₂ ≠ x₂ y₁`, `edgeF_midpoint_strict` gives the strict inequality. -/
 lemma edgeF_midpoint_ge {x₁ y₁ x₂ y₂ : ℝ} (hx₁ : 0 ≤ x₁) (hy₁ : 0 ≤ y₁)
     (hx₂ : 0 ≤ x₂) (hy₂ : 0 ≤ y₂) :
     (edgeF x₁ y₁ + edgeF x₂ y₂) / 2 ≤ edgeF ((x₁ + x₂) / 2) ((y₁ + y₂) / 2) := by
