@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Coladangelo’s CHSH Test Certifies Maximal Entanglement Without Cross Penalties (Lean 4 Formalization)"
+title: "Maximal entanglement without cross penalties"
 message: "If you use this formalization, please cite it as below."
 type: software
 authors:

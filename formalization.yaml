@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Coladangelo’s CHSH Test Certifies Maximal Entanglement Without Cross Penalties"
+  name: "Maximal entanglement without cross penalties"
   description: "Pure-kernel Lean 4 (v4.35.0 + Mathlib v4.35.0) formalization of a resolution of the cross-penalty question in Coladangelo's generalized CHSH inequality (arXiv:1803.05904v2), over arbitrary complex Hilbert spaces with Hilbert-Schmidt states and projective measurements. Proves all 5 compared theorems: the score bound L, its attainment, and robust self-testing of the maximally entangled state with error at most 24 d sqrt(epsilon) for connected layer graphs, with a disconnected-graph counterexample; an optimal-scaling lower bound d sqrt(epsilon) / (2 sqrt(2) pi) for d >= 3; non-uniqueness of the maximizing correlation for d >= 4; a common-tilt bound with robust extraction and an alternating-coefficient refutation in even d >= 4; and, for arbitrary tilts |u_k| < 2 in even d >= 4 with penalty at least 1/2, a unique simplex maximizer, zero cross penalty, a unique correlation table, and robust extraction. Zero sorry in the proved library, zero native_decide, standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-1803-05904-a-generalization-of-the-chsh-in-synthesis"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["81P40", "81P45", "46C05", "47B10"]
 
 sources:
-  - title: "Coladangelo’s CHSH Test Certifies Maximal Entanglement Without Cross Penalties"
+  - title: "Maximal entanglement without cross penalties"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25534444"

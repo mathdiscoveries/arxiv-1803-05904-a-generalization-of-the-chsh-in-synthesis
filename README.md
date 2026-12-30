@@ -1,4 +1,4 @@
-# Coladangelo’s CHSH Test Certifies Maximal Entanglement Without Cross Penalties
+# Maximal entanglement without cross penalties
 
 Standalone pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization of a resolution of the cross-penalty question left open by Coladangelo (`arXiv:1803.05904v2`; *Phys. Rev. A* 98, 052115, 2018): the generalized CHSH inequality self-tests the maximally entangled state of every local dimension `d ≥ 2` with zero cross penalty, robustly with error at most `24 d √ε`, and this scaling is optimal up to constant factors for the paper’s layers in `d ≥ 3`.
 
